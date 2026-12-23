@@ -3,6 +3,17 @@
 @import "../styles/tokens.css";
 @import "../styles/sections/base.css" layer(base);
 @import "../styles/sections/components.css" layer(components);
+@import "../styles/sections/hero.css" layer(components);
+@import "../styles/sections/wave-band.css" layer(components);
+@import "../styles/sections/bag-slider.css" layer(components);
+@import "../styles/sections/giant.css" layer(components);
+@import "../styles/sections/join.css" layer(components);
+@import "../styles/sections/questions.css" layer(components);
+@import "../styles/sections/business.css" layer(components);
+@import "../styles/sections/footer.css" layer(components);
+@import "../styles/sections/menu.css" layer(components);
+@import "../styles/sections/preloader.css" layer(components);
+@import "../styles/sections/cursor.css" layer(components);
 
 /* Semantic tokens as Tailwind utilities: bg-brand, text-brand-ink, font-heading, ease-pop */
 @theme inline {

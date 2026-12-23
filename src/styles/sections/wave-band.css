@@ -1,0 +1,59 @@
+.wave-band {
+  width: 100%;
+  height: 16.875vw;
+  margin-top: -16.875vw;
+  position: relative;
+  overflow-x: clip;
+}
+
+.wave-band svg {
+  aspect-ratio: 1760/540;
+  z-index: 11;
+  width: calc(100% + 10vw);
+  max-width: none;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: -5vw;
+  transform: rotate(-3.5deg);
+}
+
+.wave-band .band-tape {
+  stroke: var(--brand);
+  stroke-width: 190px;
+  fill: none;
+}
+
+.wave-band .band-text {
+  font-family: var(--font-heading);
+  letter-spacing: .02em;
+  fill: var(--brand-ink);
+  font-size: 155px;
+  font-weight: var(--weight-heading);
+}
+
+.wave-band .band-badge {
+  visibility: hidden;
+}
+
+.wave-band .band-tape-grain {
+  stroke: url(#wave-band-grain);
+  stroke-width: 190px;
+  fill: none;
+  opacity: .2;
+  pointer-events: none;
+}
+
+@media (max-width: 743px) {
+
+  .wave-band {
+    height: 33.75vw;
+    margin-top: -33.75vw;
+  }
+
+  .wave-band svg {
+    width: calc(200% + 20vw);
+    left: -10vw;
+  }
+
+}

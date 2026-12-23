@@ -1,0 +1,23 @@
+html.has-cursor,
+html.has-cursor * {
+  cursor: none;
+}
+
+html.has-cursor input:not([type=radio]),
+html.has-cursor textarea {
+  cursor: text;
+}
+
+.cursor-arrow {
+  transform-origin: 8px 9px;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+  background: url(/savvr/cursors/arrow.svg) 50%/contain no-repeat;
+  width: 48px;
+  height: 52px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  translate: -8px -9px;
+}
