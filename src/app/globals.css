@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../styles/fonts.css";
+@import "../styles/tokens.css";
+@import "../styles/sections/base.css" layer(base);
+@import "../styles/sections/components.css" layer(components);
+
+/* Semantic tokens as Tailwind utilities: bg-brand, text-brand-ink, font-heading, ease-pop */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-canvas: var(--canvas);
+  --color-canvas-deep: var(--canvas-deep);
+  --color-craft-ink: var(--craft-ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-stage: var(--stage-bg);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-note: var(--font-note);
+  --ease-pop: var(--ease-pop);
+  --ease-settle: var(--ease-settle);
+}
