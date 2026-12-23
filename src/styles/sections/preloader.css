@@ -1,0 +1,114 @@
+html[data-loading] {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html[data-loading] .menu-tab {
+    transform: translateY(-115%);
+  }
+
+  html[data-loading] .menu-sound {
+    transform: translateY(150%);
+  }
+
+}
+
+.site-preloader {
+  --pre-arc: var(--curve-depth);
+  --pre-mark: 19vw;
+  z-index: 500;
+  position: fixed;
+  inset: 0;
+}
+
+.site-preloader .preloader-sheet,
+.site-preloader .preloader-layer {
+  width: 100%;
+  height: calc(100% + var(--pre-arc));
+  --arc-h: var(--pre-arc);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.site-preloader .preloader-sheet {
+  padding-bottom: var(--pre-arc);
+  background: var(--brand);
+  align-content: center;
+  justify-items: center;
+  display: grid;
+}
+
+.site-preloader .preloader-mark {
+  visibility: hidden;
+  width: var(--pre-mark);
+  aspect-ratio: var(--logo-ratio);
+  perspective: 1000px;
+}
+
+.site-preloader .preloader-sticker {
+  transform-style: preserve-3d;
+  position: absolute;
+  inset: 0;
+}
+
+.site-preloader .preloader-col {
+  transform-style: preserve-3d;
+  transform-origin: 50%;
+  position: absolute;
+  top: 0;
+}
+
+.site-preloader .preloader-ink {
+  will-change: filter;
+  background-repeat: no-repeat;
+  position: absolute;
+  inset: 0;
+}
+
+.site-preloader .preloader-back {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+}
+
+.site-preloader .preloader-sheen {
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: background-position;
+  background-repeat: no-repeat;
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-preloader {
+    display: none;
+  }
+
+  html[data-loading] {
+    overflow: visible;
+  }
+
+}
+
+@media (max-width: 743px) {
+
+  .site-preloader {
+    --pre-mark: 54vw;
+  }
+
+}
+
+@media (max-width: 743px) and (prefers-reduced-motion: no-preference) {
+
+  html[data-loading] .menu-tab {
+    transform: translate(115%);
+  }
+
+}
