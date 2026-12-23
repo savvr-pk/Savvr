@@ -3,6 +3,9 @@
 @import "../styles/tokens.css";
 @import "../styles/sections/base.css" layer(base);
 @import "../styles/sections/components.css" layer(components);
+@import "../styles/sections/footer.css" layer(components);
+@import "../styles/sections/menu.css" layer(components);
+@import "../styles/sections/cursor.css" layer(components);
 
 /* Semantic tokens as Tailwind utilities: bg-brand, text-brand-ink, font-heading, ease-pop */
 @theme inline {
