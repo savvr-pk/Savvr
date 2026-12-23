@@ -1,0 +1,39 @@
+/* The reference uses Futura PT Condensed under SweetTape's Adobe Fonts licence, so it is
+   not copied here. On macOS the built-in Futura Condensed ExtraBold is used, scaled to
+   match. Everywhere else Sofia Sans Condensed (SIL Open Font Licence) is served.
+   Metric overrides keep line boxes identical, so swapping never moves layout.
+
+   Two weights are in use: 700 for small labels, 800 for headings.
+   To change the heading font, replace these faces and --type-heading in tokens.css. */
+
+/* Headings */
+@font-face {
+  font-family: "Heading Local";
+  src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold");
+  font-weight: 800 900;
+  size-adjust: 87.5%;
+  ascent-override: 104.9%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sofia Sans Condensed Local";
+  src: url("/fonts/sofia-sans-condensed-latin.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  ascent-override: 91.8%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+/* Labels */
+@font-face {
+  font-family: "Heading Local";
+  src: url("/fonts/sofia-sans-condensed-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 94%;
+  ascent-override: 96.9%;
+  descent-override: 26.6%;
+  line-gap-override: 0%;
+}

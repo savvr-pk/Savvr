@@ -1,0 +1,144 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Tier 1  palette    raw values. Never used directly by a component.
+   Tier 2  semantic   what a value is FOR. Components only read these.
+   Tier 3  bag        one palette per Surprise Bag, set by [data-bag].
+   /design-system previews changes to tier 2.
+   ========================================================================== */
+
+/* Registered so they can be animated, and so JS reads them back in px. */
+@property --screen { syntax: "<length>"; inherits: true; initial-value: 0; }
+@property --screen-lg { syntax: "<length>"; inherits: true; initial-value: 0; }
+@property --slide-lift { syntax: "<length>"; inherits: true; initial-value: 0; }
+@property --ripple { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --peel { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  /* ---- Tier 1: palette ---- */
+  --lime-500: #b6fe00;
+  --forest-800: #034102;
+  --forest-900: #013900;
+  --forest-950: #003500;
+  --yellow-400: #fcd805;
+  --logo-back: #f7d000; /* underside of the logo sticker when it peels */
+  --orange-500: #ff7e00;
+  --kraft-700: #754402;
+  --cream-100: #f4f3ef;
+  --white: #ffffff;
+  --near-black: #16110a;
+
+  /* ---- Tier 2: colour roles ---- */
+  --brand: var(--lime-500);          /* loud surface: hero, story, CTA, accents on dark */
+  --brand-ink: var(--forest-900);    /* type and marks on --brand */
+  --canvas: var(--forest-800);       /* quiet dark surface: page, footer */
+  --canvas-deep: var(--forest-950);  /* chips sitting on --canvas */
+  --craft-ink: var(--kraft-700);     /* type printed on cardboard */
+  --paper: var(--cream-100);         /* menu sheet */
+  --surface: var(--white);           /* stickers, toggles */
+  --stage-bg: var(--orange-500);     /* slider stage before a bag loads */
+  --drop-ink: #00000057;             /* hard offset shadow */
+  --path-line: #ffffff8c;            /* dashed orbit line */
+  --sb-track: var(--brand-ink);
+  --sb-thumb: var(--brand);
+
+  /* ---- Type ---- */
+  --font-heading: "Heading Local", "Sofia Sans Condensed Local", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-body: var(--font-inter-tight), Inter, system-ui, sans-serif;
+  --font-note: var(--font-nothing-you-could-do), cursive;
+  --weight-heading: 800;
+  --weight-label: 700;
+  --weight-body: 600;
+  --h2-size: 2.778vw;
+  --h2-line: 2.431vw;
+  --h2-track: -.083vw;
+
+  /* ---- Shape ---- */
+  --curve-depth: 10.336vw;           /* how deep section edges bow */
+  --radius-chip: .42vw;
+  --radius-shot: 3.472vw;
+  --radius-panel: 12.153vw;
+  --section-curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1456 150.5' preserveAspectRatio='none'%3E%3Cpath d='M1456 0C801.9 272 212.833 113.333 0 0Z' fill='%23000'/%3E%3C/svg%3E");
+  --section-bite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1456 150.5' preserveAspectRatio='none'%3E%3Cpath d='M0 0C212.833 113.333 801.9 272 1456 0L1456 150.5L0 150.5Z' fill='%23000'/%3E%3C/svg%3E");
+
+  --logo-ratio: 600 / 281.4;         /* shape of public/savvr/sticker.svg */
+
+  /* ---- Material ---- */
+  --paper-grain: url(/savvr/props/paper.webp); /* creases laid over every flat colour */
+  --drop-blur: .02vw;                /* near zero on purpose: shadows are hard */
+
+  /* ---- Motion ---- */
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);   /* overshoot: icons, labels */
+  --ease-settle: cubic-bezier(.22, 1, .36, 1);   /* panels, toggles */
+  --ease-reveal: cubic-bezier(.16, .84, .3, 1);  /* thumbnails opening */
+
+  /* ---- Layout ---- */
+  --screen: 100svh;
+  --screen-lg: 100lvh;
+  --orbit-r: calc(16.366vw / 2);
+  --orbit-d: calc(var(--orbit-r) * 2);
+  --orbit-item: 7vw;
+  --ring-w: calc(var(--orbit-item) * .12);
+
+  /* ---- Handwritten note ---- */
+  --note-fs: .9722vw;
+  --note-lh: 1.0417vw;
+  --note-indent-x: 1.2vw;
+  --note-indent-y: .9vw;
+  --note-bow: .486vw;
+  --note-lead-x: 1.667vw;
+  --note-lead-y: 1.319vw;
+  --note-tail: 1.25vw;
+  --note-rule: max(1.2px, .087vw);
+  --note-stroke: .02em;
+
+  /* ---- Bag defaults, overridden by [data-bag] ---- */
+  --bg: var(--stage-bg);
+  --word: var(--yellow-400);
+  --word-colour: var(--yellow-400);
+  --ring: #fff1a2;
+  --tag-bg: var(--yellow-400);
+  --tag-ink: var(--near-black);
+  --ink: var(--near-black);
+}
+
+@media (min-width: 744px) and (max-width: 1279px) {
+  :root {
+    --note-fs: max(11px, .9722vw);
+    --note-lh: max(11.8px, 1.0417vw);
+    --note-indent-x: max(13.6px, 1.2vw);
+    --note-indent-y: max(10.2px, .9vw);
+    --note-bow: max(5.5px, .486vw);
+    --note-lead-x: max(18.9px, 1.667vw);
+    --note-lead-y: max(14.9px, 1.319vw);
+    --note-tail: max(14.1px, 1.25vw);
+  }
+}
+
+@media (max-width: 743px) {
+  :root {
+    --radius-chip: 1.2vw;
+    --radius-shot: 6.41vw;
+    --radius-panel: 25vw;
+    --h2-size: 5.6vw;
+    --h2-line: 4.9vw;
+    --h2-track: -.17vw;
+    --note-fs: 3.59vw;
+    --note-lh: 3.846vw;
+    --note-indent-x: 4.431vw;
+    --note-indent-y: 3.323vw;
+    --note-bow: 1.795vw;
+    --note-lead-x: 6.154vw;
+    --note-lead-y: 4.872vw;
+    --note-tail: 4.615vw;
+  }
+}
+
+/* ---- Tier 3: bag palettes ----
+   bg stage colour, word headline, ring halo, tag-bg/tag-ink chips, ink body copy.
+   Chips and copy hold prices, so they stay at 4.5:1 or better. */
+[data-bag="crusty"]  { --bg: #fa8005; --word: #fcd805; --ring: #fff1a2; --tag-bg: #ffdc13; --tag-ink: #7d3a00; --ink: #4d1f00; }
+[data-bag="flaky"]   { --bg: #f7d000; --word: #a88700; --ring: #fff0b0; --tag-bg: #6b5600; --tag-ink: #ffeda0; --ink: #5a4800; }
+[data-bag="savoury"] { --bg: #b6fe00; --word: #52af16; --ring: #e4f7a8; --tag-bg: #256b00; --tag-ink: #e7ff8f; --ink: #1f5c00; }
+[data-bag="sweet"]   { --bg: #ff7b5f; --word: #a82712; --ring: #ffd9c2; --tag-bg: #8f200a; --tag-ink: #ffd2c4; --ink: #5f1204; }
+[data-bag="gooey"]   { --bg: #2e3eac; --word: #101e83; --ring: #d9d2f7; --tag-bg: #172795; --tag-ink: #c6ccff; --ink: #c6ccff; }
+[data-bag="cosy"]    { --bg: #50cbff; --word: #007db2; --ring: #a8dcf0; --tag-bg: #0a5f88; --tag-ink: #cdf1ff; --ink: #003f5e; }
