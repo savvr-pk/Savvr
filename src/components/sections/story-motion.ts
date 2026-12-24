@@ -1,203 +1,145 @@
-import { chipFlip } from "@/lib/effects";
-import { MOTION, ScrollTrigger, clamp, gsap, noop, reducedMotion, screenLarge, shuffle, type Cleanup } from "@/lib/motion";
+import { MOTION, ScrollTrigger, clamp, gsap, noop, onViewport, reducedMotion, shuffle, whileVisible, type Cleanup } from "@/lib/motion";
 
 interface Point { x: number; y: number }
-/** closes: the camera has finished with a row here. */
-interface Stop extends Point { closes: boolean }
 
 const every = (root: Element, s: string) => Array.from(root.querySelectorAll<HTMLElement>(s));
 
+/** Screens the camera rests on the last part before the page moves on. */
+const REST = 0.2;
+/** Points between two stops. Enough for the curve to look smooth. */
+const FINE = 32;
+
+/** A smooth curve through every stop, so the camera never turns a corner. */
+function curve(stops: Point[]): Point[] {
+  const out: Point[] = [stops[0]];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [a, b, c, d] = [stops[i - 1] ?? stops[i], stops[i], stops[i + 1], stops[i + 2] ?? stops[i + 1]];
+    const mix = (k: "x" | "y", t: number) =>
+      0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t);
+    for (let n = 1; n <= FINE; n++) out.push({ x: mix("x", n / FINE), y: mix("y", n / FINE) });
+  }
+  return out;
+}
+
+/**
+ * Scrolling flies a camera across a large canvas, past each part of the story in turn.
+ * The camera follows the scroll all the way and never stops or jumps by itself.
+ * Where the parts sit is decided in story.css, for each direction and screen shape.
+ */
 export function initStory(root: HTMLElement): Cleanup {
-  root.dataset.reveal = "live";
   if (reducedMotion()) {
-    every(root, ".giant-tape").forEach((t) => t.style.setProperty("--peel", "1"));
+    every(root, ".tale-tape").forEach((t) => t.style.setProperty("--peel", "1"));
     return noop;
   }
-  const { reveal, story } = MOTION;
-  const wrapper = root.querySelector<HTMLElement>(".wrapper")!;
-  const canvas = root.querySelector<HTMLElement>(".giant-canvas")!;
-  const title = root.querySelector<HTMLElement>(".top-title")!;
-  const rows = every(root, ".giant-row");
-  const arrows = every(root, ".diag-down-arrow, .diag-up-arrow");
+  const track = root.querySelector<HTMLElement>(".tale-track")!;
+  const stage = root.querySelector<HTMLElement>(".tale-stage")!;
+  const canvas = root.querySelector<HTMLElement>(".tale-canvas")!;
+  const stops = every(root, ".tale-stop");
+  const shots = every(root, ".tale-shot").map((el, i) => ({ el, home: { x: 0, y: 0 }, drift: i % 2 ? 0.07 : -0.045 }));
+  const { hidden, duration, ease } = MOTION.reveal;
 
-  /** Camera path: title, then each row from its first letter to its last prop. */
-  function plan() {
-    const vw = window.innerWidth, vh = screenLarge();
-    const css = getComputedStyle(root);
-    const inset = vw * (parseFloat(css.getPropertyValue("--giant-inset")) || 0.045);
-    const openAt = parseFloat(css.getPropertyValue("--giant-open-at")) || 0.5;
-    const stops: Stop[] = [];
-    const opens: number[] = [];
-    for (const row of rows) {
-      const x0 = row.getBoundingClientRect().left;
-      const width = row.offsetWidth;
-      const reach = Math.max(width, ...every(row, ".giant-prop").map((p) => p.getBoundingClientRect().right - x0));
-      const y = vh / 2 - (row.offsetTop + row.offsetHeight / 2);
-      opens.push(stops.length);
-      if (reach <= vw - 2 * inset) stops.push({ x: vw / 2 - (row.offsetLeft + width / 2), y, closes: true });
-      else {
-        stops.push({ x: inset - row.offsetLeft, y, closes: false });
-        stops.push({ x: vw - (reach > width ? 2 * inset : inset) - (row.offsetLeft + reach), y, closes: true });
+  root.classList.add("is-live");
+
+  /** Centre of an element on the canvas, ignoring transforms. Stops are placed by their centre. */
+  const centre = (el: HTMLElement): Point => {
+    let x = el.matches(".tale-stop") ? 0 : el.offsetWidth / 2, y = el.matches(".tale-stop") ? 0 : el.offsetHeight / 2;
+    for (let n: Element | null = el; n instanceof HTMLElement && n !== canvas; n = n.offsetParent) {
+      x += n.offsetLeft;
+      y += n.offsetTop;
+      if (n !== el && n.matches(".tale-stop")) {
+        x -= n.offsetWidth / 2;
+        y -= n.offsetHeight / 2;
       }
     }
-    stops.unshift({ x: stops[0].x, y: vh * openAt - (title.offsetTop + title.offsetHeight / 2), closes: true });
-    return round(stops, opens.map((i) => i + 1));
-  }
+    return { x, y };
+  };
 
-  /** Softens sharp turns so the camera does not jolt. */
-  function round(stops: Stop[], opens: number[]) {
-    const out: Stop[] = [];
-    const map: number[] = [];
-    stops.forEach((s, i) => {
-      map[i] = out.length;
-      const a = stops[i - 1], b = stops[i + 1];
-      const inLen = a ? Math.hypot(s.x - a.x, s.y - a.y) : 0, outLen = b ? Math.hypot(b.x - s.x, b.y - s.y) : 0;
-      if (inLen < 1 || outLen < 1) return void out.push(s);
-      const cos = ((s.x - a.x) * (b.x - s.x) + (s.y - a.y) * (b.y - s.y)) / (inLen * outLen);
-      if (Math.acos(clamp(cos, -1, 1)) < (70 * Math.PI) / 180) return void out.push(s);
-      const cut = 0.13 * Math.min(inLen, outLen);
-      const from = { x: s.x - ((s.x - a.x) / inLen) * cut, y: s.y - ((s.y - a.y) / inLen) * cut };
-      const to = { x: s.x + ((b.x - s.x) / outLen) * cut, y: s.y + ((b.y - s.y) / outLen) * cut };
-      for (let k = 0; k <= 4; k++) {
-        const t = k / 4, u = 1 - t;
-        out.push({
-          x: u * u * from.x + 2 * u * t * s.x + t * t * to.x,
-          y: u * u * from.y + 2 * u * t * s.y + t * t * to.y,
-          closes: k === 4 && s.closes,
-        });
-      }
-    });
-    return { stops: out, opens: opens.map((i) => map[i]) };
-  }
-  const lengths = (s: Point[]) => s.slice(1).map((p, i) => Math.hypot(p.x - s[i].x, p.y - s[i].y));
-  const sum = (n: number[]) => n.reduce((a, b) => a + b, 0);
+  let path: Point[] = [], lengths: number[] = [], total = 1, w = 1, h = 1, run = 1;
+  const measure = () => {
+    w = stage.offsetWidth;
+    h = stage.offsetHeight;
+    path = curve(stops.map(centre));
+    lengths = [0];
+    for (let i = 1; i < path.length; i++) lengths.push(lengths[i - 1] + Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y));
+    total = lengths[lengths.length - 1] || 1;
+    run = total * (root.dataset.direction === "horizontal" ? 0.8 : 1);
+    track.style.setProperty("--tale-run", `${Math.round(run + REST * h)}px`);
+    shots.forEach((s) => (s.home = centre(s.el)));
+    draw();
+  };
 
-  /* ---- layers drift at their own rate as they cross the screen ---- */
-  const layers = every(root, ".giant-prop, .giant-slot").map((el) => {
-    const css = getComputedStyle(el);
+  let at = 0;
+  const camera = (): Point => {
+    const d = at * total;
+    let i = lengths.findIndex((l) => l >= d);
+    if (i < 1) i = i < 0 ? path.length - 1 : 1;
+    const t = clamp((d - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1), 0, 1);
+    return { x: path[i - 1].x + (path[i].x - path[i - 1].x) * t, y: path[i - 1].y + (path[i].y - path[i - 1].y) * t };
+  };
+  /** Moves the canvas, and lets the photos lag or lead a little so they feel closer or further away. */
+  const draw = () => {
+    const c = camera();
+    canvas.style.transform = `translate3d(${(w / 2 - c.x).toFixed(1)}px, ${(h / 2 - c.y).toFixed(1)}px, 0)`;
+    for (const { el, home, drift } of shots) {
+      const x = clamp((home.x - c.x) / w, -1, 1) * drift * w, y = clamp((home.y - c.y) / h, -1, 1) * drift * h;
+      el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    }
+  };
+
+  /* ---- Each part writes itself once, as it comes into view ---- */
+  const waiting = every(root, ".tale-beat").map((el) => {
+    const chars = shuffle(every(el, ".char")), text = el.querySelector<HTMLElement>(".tale-text")!;
+    const photos = every(el, ".tale-shot"), tapes = every(el, ".tale-tape");
+    gsap.set(chars, { yPercent: hidden });
+    gsap.set(text, { autoAlpha: 0, y: 30 });
+    gsap.set(photos, { scale: 0 });
+    gsap.set(tapes, { "--peel": 0 });
     return {
-      el, home: 0, turns: el.classList.contains("giant-prop--tag"),
-      drift: parseFloat(css.getPropertyValue("--pp")) || 0.03,
-      ease: gsap.parseEase(css.getPropertyValue("--pe").trim()) ?? gsap.parseEase("power2.inOut"),
+      el,
+      play: () => void gsap.timeline()
+        .to(chars, { yPercent: 0, duration, stagger: 0.022, ease }, 0)
+        .to(photos, { scale: 1, duration: 0.8, stagger: 0.14, ease: "back.out(1.5)" }, 0.12)
+        .to(text, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25)
+        .to(tapes, { "--peel": 1, duration: 0.7, stagger: 0.14, ease: "power2.inOut" }, 0.6),
     };
   });
-  const measureLayers = () => layers.forEach((l) => {
-    l.home = l.el.offsetWidth / 2;
-    for (let n: Element | null = l.el; n instanceof HTMLElement && n !== canvas; n = n.offsetParent) l.home += n.offsetLeft;
-  });
-  const drift = () => {
-    const vw = window.innerWidth, x = Number(gsap.getProperty(canvas, "x"));
-    for (const l of layers) {
-      const t = clamp((x + l.home - vw / 2) / (0.65 * vw), -1, 1);
-      const p = Math.sign(t) * l.ease(Math.abs(t));
-      l.el.style.setProperty("--pdx", `${(-l.drift * vw * p).toFixed(2)}px`);
-      if (l.turns) l.el.style.setProperty("--prot", `${(-8 * p).toFixed(2)}deg`);
+  const open = () => {
+    for (let i = waiting.length - 1; i >= 0; i--) {
+      const r = waiting[i].el.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.84 || r.left > w * 0.84 || r.bottom < 0 || r.right < 0) continue;
+      waiting[i].play();
+      waiting.splice(i, 1);
     }
   };
 
-  /* ---- entrances ---- */
-  const letters = rows.map((r) => every(r, ".char"));
-  const tapes = rows.map((r) => every(r, ".giant-tape"));
-  gsap.set(letters.flat(), { yPercent: reveal.hidden });
-  gsap.set(every(root, ".giant-index"), { autoAlpha: 0 });
-  tapes.flat().forEach((t) => t.style.setProperty("--peel", "0"));
-  const paths = arrows.map((a) => Array.from(a.querySelectorAll("path")));
-  paths.flat().forEach((p) => {
-    const n = p.getTotalLength();
-    gsap.set(p, { strokeDasharray: `${n} ${n + 2}`, strokeDashoffset: n + 1 });
-  });
-
-  const seen = new Set<Element>();
-  const fresh = <T extends Element>(els: T[]) => els.filter((e) => !seen.has(e) && seen.add(e));
-  const riseLetters = (els: HTMLElement[]) => {
-    const next = fresh(els);
-    if (!next.length) return;
-    for (const c of next) {
-      const giant = c.closest(".giant");
-      if (giant?.querySelector(".char") === c) gsap.to(giant.querySelector(".giant-index"), { autoAlpha: 1, duration: reveal.duration, ease: "power1.out" });
+  let visible = false;
+  const tick = (_: number, ms: number) => {
+    if (!visible) return;
+    const goal = clamp(-track.getBoundingClientRect().top / run, 0, 1);
+    if (goal !== at) {
+      at += (goal - at) * (1 - Math.exp(-12 * Math.min(ms / 1000, 0.1)));
+      if (Math.abs(goal - at) < 0.0002) at = goal;
+      draw();
     }
-    gsap.to(shuffle(next), { yPercent: 0, duration: reveal.duration, stagger: story.stagger, ease: reveal.ease });
-  };
-  const stick = (els: HTMLElement[]) => fresh(els).forEach((t) =>
-    gsap.to(t, { "--peel": 1, duration: story.tape, delay: story.tapeDelay, ease: "power2.inOut" }));
-  const draw = (i: number) => {
-    if (!fresh([arrows[i]]).length) return;
-    const [line, head] = paths[i];
-    gsap.timeline()
-      .to(line, { strokeDashoffset: 0, duration: story.arrow, ease: "power2.inOut" })
-      .to(head, { strokeDashoffset: 0, duration: story.arrowHead, ease: "power2.inOut" });
+    if (waiting.length) open();
   };
 
-  // Letters that arrive together are batched so they still rise in random order.
-  let batch: HTMLElement[] = [];
-  let pending: gsap.core.Tween | null = null;
-  const flush = () => {
-    pending?.kill();
-    pending = null;
-    riseLetters(batch);
-    batch = [];
-  };
-  const io = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      io.unobserve(target);
-      const arrow = arrows.indexOf(target as HTMLElement);
-      const tape = target.querySelector<HTMLElement>(":scope > .giant-tape");
-      if (arrow >= 0) draw(arrow);
-      else if (tape) stick([tape]);
-      else {
-        batch.push(target.firstElementChild as HTMLElement);
-        if (batch.length >= story.batchMax) flush();
-        else pending ??= gsap.delayedCall(story.batchWindow, flush);
-      }
-    }
-  }, { rootMargin: "20%" });
-  [...letters.flat(), ...tapes.flat()].forEach((el) => io.observe(el.parentElement!));
-  arrows.forEach((a) => io.observe(a));
-
-  const titleChars = every(title, ".char");
-  gsap.set(titleChars, { yPercent: reveal.hidden });
-  const chip = chipFlip(title.querySelector<HTMLElement>(".subhead")!, 0.32);
-  ScrollTrigger.create({
-    trigger: title, start: "top 75%", once: true,
-    onEnter: () => {
-      gsap.to(shuffle(titleChars), { yPercent: 0, duration: reveal.duration, stagger: story.titleStagger, ease: reveal.ease });
-      chip.play();
-    },
+  measure();
+  let dead = false;
+  void document.fonts.ready.then(() => {
+    if (dead) return;
+    measure();
+    ScrollTrigger.refresh();
   });
-
-  /* ---- camera ---- */
-  let path = plan();
-  const at = (i: number, axis: "x" | "y") => () => path.stops[Math.min(i, path.stops.length - 1)][axis];
-  gsap.set(canvas, { x: at(0, "x"), y: at(0, "y") });
-  measureLayers();
-  drift();
-  const tl = gsap.timeline({ onUpdate: drift });
-  const legs = lengths(path.stops), total = sum(legs) || 1;
-  const times = [0];
-  legs.forEach((len, i) => {
-    tl.to(canvas, { x: at(i + 1, "x"), y: at(i + 1, "y"), duration: len / total, ease: "none" });
-    times.push(tl.duration());
-  });
-  // A fast scroll can outrun the observer, so each row is also completed by position.
-  path.opens.forEach((open, i) => {
-    const end = times[(path.opens[i + 1] ?? path.stops.length) - 1];
-    tl.call(() => {
-      flush();
-      riseLetters(letters[i]);
-      stick(tapes[i]);
-    }, undefined, Math.max(0, end - 0.001));
-    if (i) tl.call(() => draw(i - 1), undefined, Math.max(0, times[open] - 0.001));
-  });
-  ScrollTrigger.create({
-    trigger: wrapper, start: "top top", end: () => `+=${Math.round(sum(lengths(path.stops)))}`,
-    pin: true, scrub: MOTION.scroll.scrub, invalidateOnRefresh: true, animation: tl,
-    onRefreshInit: () => { path = plan(); },
-    onRefresh: () => { measureLayers(); drift(); },
-  });
-
+  gsap.ticker.add(tick);
+  const offs = [onViewport(measure), whileVisible(root, (on) => (visible = on), "0px")];
   return () => {
-    io.disconnect();
-    pending?.kill();
+    dead = true;
+    offs.forEach((f) => f());
+    gsap.ticker.remove(tick);
+    root.classList.remove("is-live");
+    track.style.removeProperty("--tale-run");
+    canvas.style.transform = "";
+    shots.forEach(({ el }) => (el.style.translate = ""));
   };
 }

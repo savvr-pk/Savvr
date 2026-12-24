@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Letters } from "@/components/ui/Letters";
 import { ArrowIcon, SoundOffIcon, SoundOnIcon } from "@/components/ui/icons";
 import { SiteLink } from "@/components/ui/SiteLink";
-import { MARK, NAV } from "@/content/site";
-import { MOTION, enter, gsap, isMobile, reducedMotion, shuffle, whenRevealed } from "@/lib/motion";
+import { NAV } from "@/content/site";
+import { MOTION, enter, gsap, reducedMotion, shuffle, whenRevealed } from "@/lib/motion";
 import { SOUNDS, playOnce, setSound } from "@/lib/sound";
 
-/** Torn-paper tab that pulls a sheet of links down (sideways on mobile). */
+/** Torn-paper tab that pulls a sheet of links down. */
 export function SiteMenu() {
   const ref = useRef<HTMLElement>(null);
   const tabRef = useRef<HTMLButtonElement>(null);
@@ -19,18 +19,14 @@ export function SiteMenu() {
   useEffect(() => {
     const root = ref.current!;
     if (reducedMotion()) return;
-    const mm = gsap.matchMedia(root);
     const { reveal } = MOTION;
-    const build = () => {
+    const ctx = gsap.context(() => {
       const panel = root.querySelector<HTMLElement>(".menu-panel")!;
       const inner = root.querySelector<HTMLElement>(".menu-sheet")!;
       const pop = { duration: 0.7, ease: "back.out(1.9)" };
       const sheet = gsap.timeline({ paused: true });
-      if (isMobile()) enter(sheet, panel, { width: 0 }, { width: () => inner.offsetWidth, ...pop }, 0);
-      else {
-        enter(sheet, panel, { height: 0 }, { height: "auto", ...pop }, 0);
-        enter(sheet, inner, { yPercent: -100 }, { yPercent: 0, ...pop }, 0);
-      }
+      enter(sheet, panel, { height: 0 }, { height: "auto", ...pop }, 0);
+      enter(sheet, inner, { yPercent: -100 }, { yPercent: 0, ...pop }, 0);
       const links = gsap.timeline({ paused: true });
       root.querySelectorAll<HTMLElement>(".menu-item").forEach((item, i) => {
         const at = 0.28 + 0.16 * i;
@@ -39,30 +35,26 @@ export function SiteMenu() {
         enter(links, item.querySelector(".menu-arrow"), { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2.2)" }, at + 0.26);
       });
       motion.current = { sheet, links };
-      return () => {
-        motion.current = null;
-        setOpen(false);
-      };
-    };
-    mm.add("(max-width: 743px)", build);
-    mm.add("(min-width: 744px)", build);
+    }, root);
 
     const tab = tabRef.current!;
     // x/y are zeroed because the CSS start position would otherwise be added on top.
-    const away = isMobile() ? { x: 0, y: 0, xPercent: 115 } : { x: 0, y: 0, yPercent: -115 };
+    const away = { x: 0, y: 0, yPercent: -115 };
     tab.classList.add("is-arriving");
     gsap.set(tab, away);
     let arrive: gsap.core.Tween | null = null;
     const off = whenRevealed(() => {
       arrive = gsap.fromTo(tab, away, {
-        x: 0, y: 0, xPercent: 0, yPercent: 0, duration: 0.75, delay: 0.7, ease: "back.out(1.9)",
+        x: 0, y: 0, yPercent: 0, duration: 0.75, delay: 0.7, ease: "back.out(1.9)",
         onComplete: () => tab.classList.remove("is-arriving"),
       });
     });
     return () => {
       off();
       arrive?.kill();
-      mm.revert();
+      motion.current = null;
+      setOpen(false);
+      ctx.revert();
       gsap.set(tab, { clearProps: "transform" });
     };
   }, []);
@@ -135,7 +127,10 @@ export function SiteMenu() {
           setOpen((o) => !o);
         }}
       >
-        <span className="menu-tab-sheet">PULL ME</span>
+        <span className="menu-tab-sheet">
+          <span className="menu-tab-word">{open ? "CLOSE" : "MENU"}</span>
+          <span className="menu-tab-hint">{open ? "(push me up)" : "(pull me down)"}</span>
+        </span>
       </button>
       <button
         className="menu-sound"
@@ -149,7 +144,7 @@ export function SiteMenu() {
         }}
       >
         <Speaker />
-        <span className="menu-sound-ball" aria-hidden="true"><img src={MARK} alt="" /></span>
+        <span className="menu-sound-ball" aria-hidden="true" />
       </button>
     </nav>
   );

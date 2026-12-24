@@ -5,9 +5,9 @@ import type { Question } from "@/types/content";
 const S = "/savvr/business";
 
 export const PITCH = {
-  corner: ["FOR BAKERIES AND CAFÉS", "IN LAHORE"],
+  corner: ["FOR CAFÉS, BAKERIES AND RESTAURANTS", "IN LAHORE"],
   title: ["SELL THE", "LAST TRAY."],
-  lede: "Some of today’s baking is still on the shelf at closing, and it’s still good. We sell it as Surprise Bags to people nearby, who pay before they arrive.",
+  lede: "Some of today’s food hasn’t sold by closing, and it’s still good. We sell it as Surprise Bags to people nearby, who pay before they arrive.",
   cta: "Get in touch",
   chat: "Ask us on WhatsApp",
   image: `${S}/owner.webp`,
@@ -41,15 +41,15 @@ export const MONEY = {
     { figure: `${COMMISSION}%`, text: "after that, only on bags that sell." },
     { figure: "WEEKLY", text: "payouts, by bank transfer." },
   ],
-  receipt: { title: "ONE BAG SOLD", item: "Croissant & pastry bag", price: 750, small: "An example, after your first 60 days." },
+  receipt: { title: "ONE BAG SOLD", item: "Surprise Bag", price: 750, small: "An example, after your first 60 days." },
 };
 
 export const WHO = {
   title: "WHO CAN JOIN",
   groups: [
-    { bag: "crusty", title: "BAKERIES", text: "Naan shops, bakery chains and patisseries." },
-    { bag: "cosy", title: "CAFÉS", text: "Coffee shops, dessert bars and brunch spots." },
-    { bag: "savoury", title: "COMING LATER", text: "Supermarket bakery and deli counters." },
+    { bag: "savoury", title: "CAFÉS", text: "Coffee shops, cafeterias and dessert bars." },
+    { bag: "crusty", title: "BAKERIES", text: "Naan shops, mithai shops and patisseries." },
+    { bag: "restaurant", title: "RESTAURANTS", text: "If you cook it fresh and it’s good to sell, it can go in a bag." },
   ],
 } as const;
 
@@ -83,6 +83,6 @@ export const FORM = {
   title: ["TELL US ABOUT", "YOUR SHOP"],
   text: "It takes a minute. WhatsApp opens with your answers typed in, you press send, and we reply there.",
   submit: "Send on WhatsApp",
-  types: ["Bakery", "Café", "Naan shop", "Mithai shop", "Something else"],
+  types: ["Café", "Bakery", "Restaurant", "Naan shop", "Mithai shop", "Something else"],
   areas: ["Gulberg", "DHA", "Johar Town", "Somewhere else in Lahore"],
 };

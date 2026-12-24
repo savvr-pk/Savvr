@@ -1,28 +1,22 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { initPeel } from "@/lib/effects";
-import { ScrollTrigger, gsap, reducedMotion } from "@/lib/motion";
+import { initPeel, initRise } from "@/lib/effects";
+import { gsap } from "@/lib/motion";
+import type { Tone } from "@/types/content";
 
 /** A section whose [data-rise] children come up as they enter, and whose tape presses down. */
-export function Reveal({ children, ...rest }: { children: ReactNode; className: string; id?: string; "data-bag"?: string }) {
+export function Reveal({ children, ...rest }: { children: ReactNode; className: string; id?: string; "data-tone"?: Tone }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const root = ref.current!;
-    let off = () => {};
+    const offs: (() => void)[] = [];
     const ctx = gsap.context(() => {
-      off = initPeel(root);
-      const items = root.querySelectorAll("[data-rise]");
-      if (!items.length || reducedMotion()) return;
-      gsap.set(items, { autoAlpha: 0, y: 48 });
-      ScrollTrigger.batch(items, {
-        start: "top 88%", once: true,
-        onEnter: (els) => void gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.09, ease: "back.out(1.5)" }),
-      });
+      offs.push(initPeel(root), initRise(root));
     }, root);
     return () => {
-      off();
+      offs.forEach((off) => off());
       ctx.revert();
     };
   }, []);

@@ -3,14 +3,13 @@ import type { ReactNode } from "react";
 import { MotionDemos, NoteSpecimen } from "@/components/design-system/Demos";
 import { ThemeEditor } from "@/components/design-system/ThemeEditor";
 import { Contrast, TokenValue } from "@/components/design-system/live";
-import { ExploreButton } from "@/components/ui/ExploreButton";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { Peel, PeelFilters } from "@/components/ui/Peel";
 import { PillButton } from "@/components/ui/PillButton";
 import { Tag } from "@/components/ui/Tag";
-import { BAGS } from "@/content/home";
 import { LIME_TAPE } from "@/content/site";
 import { COLOUR_ROLES } from "@/lib/theme";
+import type { Tone } from "@/types/content";
 
 export const metadata: Metadata = { title: "Design system" };
 
@@ -26,6 +25,8 @@ function Section({ id, title, lead, children }: { id: string; title: string; lea
   );
 }
 
+const TONES: Tone[] = ["orange", "yellow", "lime", "coral", "blue", "sky"];
+
 const TYPE = [
   { name: "Heading", spec: "Futura Condensed ExtraBold or Sofia Sans Condensed, 800, uppercase, tracking -0.03em, leading 0.86", sample: <span className={`${heading} text-6xl sm:text-8xl`}>Save it, Savvr it</span> },
   { name: "Label", spec: "Sofia Sans Condensed, 700, tracking -0.03em. Chips, tabs and corner marks", sample: <span className="font-heading text-3xl font-bold tracking-tight">Pick your bag</span> },
@@ -35,12 +36,13 @@ const TYPE = [
 
 const RECIPES = [
   { want: "Recolour the whole site", where: "src/styles/tokens.css", how: "Pick colours in the editor, press Copy CSS, and paste the lines over the ones with the same names." },
-  { want: "Change a bag's colours", where: "src/styles/tokens.css", how: "Edit its [data-bag] line. Stage, lettering, chips and copy all follow." },
+  { want: "Change an accent palette", where: "src/styles/tokens.css", how: "Edit its [data-tone] line. Background, chips and copy all follow." },
   { want: "Change the heading font", where: "src/styles/fonts.css", how: "Replace the font faces, then update --font-heading in tokens.css. Condensed and very heavy works best, because the layout is sized for it." },
   { want: "Change the words", where: "src/content", how: "home.ts holds the home page, business.ts the business page, and site.ts the menu, footer, WhatsApp number and links." },
-  { want: "Change photos, logo and the 3D bag", where: "public/savvr", how: "Swap files under the same names, or change the paths in the content file." },
-  { want: "Add or remove a bag", where: "src/content/home.ts", how: "Add an entry to BAGS, its palette in tokens.css, and its id in types/content.ts. The orbit spaces itself." },
-  { want: "Change the commission or prices", where: "src/content/business.ts and home.ts", how: "Edit COMMISSION or the bag's price. The receipt and the price stickers work themselves out." },
+  { want: "Change photos and logo", where: "public/savvr", how: "Swap files under the same names, or change the paths in the content file." },
+  { want: "Make the steps move sideways", where: "src/app/(site)/page.tsx", how: "Pass steps=\"horizontal\" to HomePage. The other version is at /sideways." },
+  { want: "Add Instagram and email", where: "src/content/site.ts", how: "Fill in href in SOCIALS. Until then those circles show without a link." },
+  { want: "Change the commission", where: "src/content/business.ts", how: "Edit COMMISSION. The receipt works itself out." },
   { want: "Make the motion calmer or faster", where: "src/lib/motion.ts", how: "Durations, staggers and easings are in MOTION. Visitors who ask for reduced motion already get a still version." },
   { want: "Soften or flatten section edges", where: "src/styles/tokens.css", how: "Lower --curve-depth. Zero gives straight edges." },
 ];
@@ -79,19 +81,18 @@ export default function DesignSystem() {
             </ul>
           </Section>
 
-          <Section id="bags" title="Bag palettes" lead="Each bag owns a stage: one loud background, and darker or lighter tones of the same hue for everything on it. Set data-bag on any element to switch.">
+          <Section id="tones" title="Tones" lead="Six accent palettes for cards and panels: one loud background, and darker or lighter tones of the same hue for everything on it. Set data-tone on any element to switch.">
             <ul className="grid gap-5 sm:grid-cols-2">
-              {BAGS.map((p) => (
-                <li key={p.id} id={`palette-${p.id}`} data-bag={p.id} className="flex flex-col gap-4 overflow-hidden rounded-3xl p-6" style={{ background: "var(--bg)", color: "var(--ink)" }}>
+              {TONES.map((tone) => (
+                <li key={tone} id={`palette-${tone}`} data-tone={tone} className="flex flex-col gap-4 overflow-hidden rounded-3xl p-6" style={{ background: "var(--bg)", color: "var(--ink)" }}>
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className={`${heading} text-5xl`} style={{ color: "var(--word)" }}>The {p.word}</h3>
-                    <span className="size-10 shrink-0 rounded-full" style={{ background: "var(--ring)" }} title="Ring" />
+                    <h3 className={`${heading} text-5xl`}>{tone}</h3>
+                    <Tag>Label</Tag>
                   </div>
-                  <p className="max-w-[36ch] font-semibold leading-snug">{p.copy}</p>
-                  <div className="flex flex-wrap gap-2">{p.tags.slice(0, 2).map((t) => <Tag key={t}>{t}</Tag>)}</div>
+                  <p className="max-w-[36ch] font-semibold leading-snug">Good food that didn’t sell today, from places near you.</p>
                   <dl className="mt-auto space-y-1 rounded-xl bg-black/75 p-3 text-xs text-white [&>div]:flex [&>div]:justify-between [&>div]:gap-3">
-                    <div><dt>Copy on stage</dt><dd><Contrast ink="--ink" on="--bg" id={`palette-${p.id}`} /></dd></div>
-                    <div><dt>Chip text</dt><dd><Contrast ink="--tag-ink" on="--tag-bg" id={`palette-${p.id}`} /></dd></div>
+                    <div><dt>Copy on background</dt><dd><Contrast ink="--ink" on="--bg" id={`palette-${tone}`} /></dd></div>
+                    <div><dt>Chip text</dt><dd><Contrast ink="--tag-ink" on="--tag-bg" id={`palette-${tone}`} /></dd></div>
                   </dl>
                 </li>
               ))}
@@ -144,13 +145,9 @@ export default function DesignSystem() {
               <li className="grid items-center gap-5 py-7 md:grid-cols-[11rem_minmax(0,1fr)]">
                 <div><h3 className="font-body font-semibold">Tag</h3><p className="mt-1 text-sm text-brand/80">Names a section or a quality. One to four words.</p></div>
                 <div className="flex flex-wrap gap-3">
-                  <span className="[--tag-bg:var(--brand)] [--tag-ink:var(--brand-ink)]"><Tag>Pick your bag</Tag></span>
-                  {(["crusty", "sweet", "gooey"] as const).map((id) => <span key={id} data-bag={id}><Tag>{id}</Tag></span>)}
+                  <span className="[--tag-bg:var(--brand)] [--tag-ink:var(--brand-ink)]"><Tag>How it works</Tag></span>
+                  {(["orange", "coral", "blue"] as const).map((id) => <span key={id} data-tone={id}><Tag>{id}</Tag></span>)}
                 </div>
-              </li>
-              <li className="grid items-center gap-5 py-7 md:grid-cols-[11rem_minmax(0,1fr)]">
-                <div><h3 className="font-body font-semibold">Explore button</h3><p className="mt-1 text-sm text-brand/80">The one call to action on a stage. Hover turns the dots and floods the face.</p></div>
-                <div className="relative size-fit rotate-[8deg] [&>a]:relative"><ExploreButton href="#components" label="EXPLORE" /></div>
               </li>
               <li className="grid items-center gap-5 py-7 md:grid-cols-[11rem_minmax(0,1fr)]">
                 <div><h3 className="font-body font-semibold">Pill button</h3><p className="mt-1 text-sm text-brand/80">Solid for the main action, outline for the second. WhatsApp links carry the icon.</p></div>

@@ -105,20 +105,6 @@
   position: relative;
 }
 
-.footer-mark {
-  z-index: 3;
-  pointer-events: none;
-  -webkit-user-select: none;
-  user-select: none;
-  width: 14.5vw;
-  height: auto;
-  display: block;
-  position: absolute;
-  top: -4%;
-  left: 50%;
-  transform: translate(-50%);
-}
-
 .footer-headline {
   letter-spacing: 0;
   text-align: center;
@@ -159,74 +145,68 @@
   transform: none;
 }
 
-.footer-balls {
-  z-index: 1;
-  pointer-events: none;
+/* ---- Three ways to reach us. They stay put, and the food lands around them ---- */
+.footer-socials {
+  z-index: 3;
+  gap: 1.6vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
   position: absolute;
-  inset: 0;
+  top: 25.4vw;
+  left: 50%;
+  translate: -50%;
 }
 
-.footer-ball--disc {
-  pointer-events: auto;
-}
-
-.footer-ball {
-  --ball-scale: 1;
-  left: calc((var(--ball-x) - var(--ball-d) * var(--ball-scale) / 2) * 1vw);
-  top: calc((var(--ball-y) - var(--ball-d) * var(--ball-scale) / 2) * 1vw);
-  width: calc(var(--ball-d) * var(--ball-scale) * 1vw);
-  height: calc(var(--ball-d) * var(--ball-scale) * 1vw);
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  touch-action: none;
-  will-change: transform;
+.social-disc {
+  background: var(--brand);
+  color: var(--brand-ink);
   border-radius: 50%;
   place-items: center;
-  text-decoration: none;
+  width: 8.6vw;
+  height: 8.6vw;
+  font-size: 4.3vw;
   display: grid;
-  position: absolute;
 }
 
-.footer-ball--disc {
-  --ball-colour: var(--brand);
-  --ball-ink: var(--brand-ink);
-  background: var(--ball-colour);
-  color: var(--ball-ink);
+a.social-disc {
+  transition: scale .35s var(--ease-pop), rotate .35s var(--ease-pop);
 }
 
-.footer-ball-art {
-  object-fit: contain;
-  -webkit-user-drag: none;
-  pointer-events: none;
-  width: 100%;
-  height: 100%;
+a.social-disc:hover,
+a.social-disc:focus-visible {
+  scale: 1.09;
+  rotate: -7deg;
 }
 
-.footer-ball--disc:before {
-  content: "";
-  opacity: .2;
-  pointer-events: none;
-  background: var(--paper-grain) 50%/100vw;
-  border-radius: 50%;
-  position: absolute;
-  inset: 0;
-}
-
-.footer-ball-mark {
-  font-size: calc(var(--ball-d) * var(--ball-mark,.235) * 1vw * var(--ball-scale,1));
-  pointer-events: none;
-  position: relative;
-}
-
-.footer-ball:focus-visible {
+.social-disc:focus-visible {
   outline: .25vw solid var(--footer-ink);
   outline-offset: .3vw;
 }
 
-.footer-legal a {
-  color: inherit;
-  text-underline-offset: .2em;
+.footer-food {
+  --food-scale: 1;
+  z-index: 2;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.footer-food img {
+  width: calc(var(--w) * var(--food-scale) * 1vw);
+  height: calc(var(--w) * var(--food-scale) / var(--ratio) * 1vw);
+  left: calc((var(--x) - var(--w) * var(--food-scale) / 2) * 1vw);
+  top: calc((var(--y) - var(--w) * var(--food-scale) / var(--ratio) / 2) * 1vw);
+  rotate: var(--turn);
+  max-width: none;
+  position: absolute;
+}
+
+/* While the physics runs it sets the angle itself. */
+.footer-food.is-live img {
+  will-change: transform;
+  rotate: none;
 }
 
 .footer-legal {
@@ -301,20 +281,25 @@
     height: 1.4vw;
   }
 
-  .footer-mark {
-    width: 27vw;
-    top: -2vw;
-  }
-
   .footer-headline {
     --arc-drop: 1.6vw;
     padding-top: 8vw;
     font-size: 23.6vw;
   }
 
-  .footer-ball {
-    --ball-scale: 1.58;
-    --ball-mark: .42;
+  .footer-socials {
+    gap: 4vw;
+    top: 51vw;
+  }
+
+  .social-disc {
+    width: 20vw;
+    height: 20vw;
+    font-size: 10vw;
+  }
+
+  .footer-food {
+    --food-scale: 1.75;
   }
 
   .footer-legal {

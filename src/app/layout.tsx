@@ -8,8 +8,8 @@ const note = Nothing_You_Could_Do({ variable: "--font-nothing-you-could-do", sub
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://savvr.org"),
-  title: "Savvr: Surprise Bags from Lahore’s bakeries and cafés",
-  description: "Good food that didn’t sell today, from bakeries and cafés near you, for about a third of the price. Starting in Gulberg, Lahore.",
+  title: "Savvr: good food for a third of the price in Lahore",
+  description: "Cafés, bakeries and restaurants put the food they didn’t sell today into a Surprise Bag. Pick one up for about a third of the price. Launching in Lahore.",
   // Remove this line when the site is ready for Google.
   robots: { index: false, follow: false },
 };

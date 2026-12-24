@@ -9,7 +9,7 @@ One very loud colour, very heavy condensed type, and objects that behave like pa
 Five rules hold it together:
 
 1. **One loud surface.** Brand covers most of the page. Canvas is the rest between bursts.
-2. **One hue per product.** A product's stage, lettering, chips and copy are tones of the same colour.
+2. **One hue per card or step.** Its background, title, label and text are tones of the same colour.
 3. **No plain edges.** Sections bow, photos tilt two to eight degrees, and tape holds things on.
 4. **Hard shadows.** Offset and never blurred.
 5. **Things arrive like objects.** They rise, flip, peel or overshoot. Nothing simply fades in.
@@ -22,7 +22,7 @@ There are three tiers, all in `src/styles/tokens.css`.
 |---|---|---|
 | Palette | `--lime-500` | Only the tier below |
 | Role | `--brand`, `--canvas`, `--radius-chip`, `--ease-pop` | Every component |
-| Product | `[data-product="double"] { --bg … }` | Anything inside that element |
+| Tone | `[data-tone="orange"] { --bg … }` | Anything inside that element |
 
 ### Colour roles
 
@@ -34,7 +34,7 @@ There are three tiers, all in `src/styles/tokens.css`.
 | `--canvas-deep` | `#003500` | Small print chips on Canvas |
 | `--paper` | `#f4f3ef` | Menu sheet |
 | `--craft-ink` | `#754402` | Type on cardboard |
-| `--stage-bg` | `#ff7e00` | Stage before a product loads |
+| `--stage-bg` | `#ff7e00` | The default accent surface |
 
 ### Type
 
@@ -60,32 +60,37 @@ There are three tiers, all in `src/styles/tokens.css`.
 | Component | Use it for |
 |---|---|
 | `Tag` | Naming a section or a quality, in one to four words |
-| `ExploreButton` | The single call to action on a stage |
+| `PillButton` | The main action. One per screen |
+| `FloatingCta` | The main action while scrolling. Hides when a `[data-cta]` element is on screen |
 | `Letters`, `ArchedLine` | Headlines that rise letter by letter, flat or on an arch |
-| `RisingCopy` | Body copy that rises line by line |
 | `Peel` | A strip of tape. `--peel` runs from 0 (peeled) to 1 (stuck). Render `PeelFilters` once per page |
 | `HandNote` | A note that writes itself |
 
-They are in `src/components/ui/`. Section styles are in CSS layers, so Tailwind utilities can override any of them.
+Most are in `src/components/ui/`. Section styles are in CSS layers, so Tailwind utilities can override any of them.
 
 ## How to change it
 
 **Recolour the site.** Open `/design-system`, pick colours, and press Copy CSS. Paste the lines over the ones with the same names in `src/styles/tokens.css`. Until then, edits only show in your browser.
 
-**Change a product's colours.** Edit its `[data-product]` line in `tokens.css`.
+**Change a card's colours.** Give it another `data-tone`, or edit that tone's line in `tokens.css`.
 
-**Change the words.** Everything is in `src/content/sweettape.ts`.
+**Change the words.** They are in `src/content/`: `home.ts`, `business.ts`, and `site.ts` for the menu and footer.
+
+**Change which way the page travels.** `DIRECTION` in `src/content/version.ts` turns the story and the three steps. It is the only line that differs between the branches `landing/down` and `landing/sideways`. Make every other change on `landing/down`, then merge that into `landing/sideways`.
+
+**Move or add a part of the story.** The words and photos are in `STORY`. Where each part sits is at the end of `src/styles/sections/story.css`, once per direction and screen shape. The camera finds its own way between them.
+
+**Open the WhatsApp group.** Paste its invite link into `GROUP_LINK` in `src/content/site.ts`. Until then the buttons lead to the join section, which says the group opens soon.
+
+**Add the Instagram and email links.** Fill in `href` in `SOCIALS` in `src/content/site.ts`. A circle without one shows but isn't a link.
 
 **Change the heading font.** Replace the faces in `src/styles/fonts.css`. The layout is sized for a heavy condensed font, so a wide one will overflow.
 
-**Change photos, logo, sounds and 3D rolls.** Replace the files in `public/sweettape/`, or point the content file at new ones. The big words on the product stage are images in `public/sweettape/words/`, so new words need new artwork.
-
-**Add a product.** Add its id to `src/types/content.ts`, an entry to `PRODUCTS`, a palette to `tokens.css`, and its lettering to `words/`.
+**Change photos, food cutouts and sounds.** Replace the files in `public/savvr/`, or point the content file at new ones. A new cutout in the footer needs its outline in `FOOTER_FOOD`, so it bounces off its real shape.
 
 **Change the motion.** Edit `MOTION`. For anything that waits before it plays, use `enter()` from the same file and not `gsap.fromTo`, which can lose its start state while the page loads.
 
 ## Before Savvr launches
 
-- **Replace SweetTape's material.** The logo, product photos, label art, 3D models, sounds and copy belong to SweetTape and are here as reference only.
-- **Raise the contrast on product stages.** Most of the original chip and copy colours fall below 4.5:1. The design system page shows the ratio for each. This matters most for prices and pickup times.
-- **Remove `noindex`.** `src/app/layout.tsx` keeps the site out of search while it still shows another brand.
+- **Confirm the facts on the page.** Prices, payment methods, the food licence and the launch area were written before they were decided.
+- **Remove `noindex`.** `src/app/layout.tsx` keeps the site out of search.

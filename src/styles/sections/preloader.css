@@ -104,11 +104,3 @@ html[data-loading] {
   }
 
 }
-
-@media (max-width: 743px) and (prefers-reduced-motion: no-preference) {
-
-  html[data-loading] .menu-tab {
-    transform: translate(115%);
-  }
-
-}

@@ -6,7 +6,7 @@ import { Letters, RisingCopy } from "@/components/ui/Letters";
 import { Peel } from "@/components/ui/Peel";
 import { PillButton } from "@/components/ui/PillButton";
 import { JOIN } from "@/content/home";
-import { JOIN_LINK, LIME_TAPE } from "@/content/site";
+import { GROUP_LINK, LIME_TAPE } from "@/content/site";
 import { initBodyReveal, initHeadline, initPeel, initPoke } from "@/lib/effects";
 import { clamp, docTop, gsap, reducedMotion } from "@/lib/motion";
 
@@ -24,7 +24,8 @@ function initPan(root: HTMLElement) {
   return () => gsap.ticker.remove(tick);
 }
 
-export function JoinWaitlist() {
+/** The way in: the WhatsApp group where each day's bags are posted. */
+export function JoinUs() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export function JoinWaitlist() {
   }, []);
 
   return (
-    <section ref={ref} className="join" id="join">
+    <section ref={ref} className="join arc-bite" id="join">
       <div className="join-row">
         <div className="join-shot">
           <img className="join-shot-img" src={JOIN.image} alt={JOIN.alt} loading="lazy" />
@@ -59,7 +60,11 @@ export function JoinWaitlist() {
           <p className="join-sub body-copy">
             <RisingCopy text={JOIN.sub} />
           </p>
-          <PillButton href={JOIN_LINK} icon={WhatsAppIcon}>{JOIN.cta}</PillButton>
+          <div data-cta>
+            {GROUP_LINK
+              ? <PillButton href={GROUP_LINK} icon={WhatsAppIcon}>{JOIN.cta}</PillButton>
+              : <p className="pill pill--outline"><WhatsAppIcon className="pill-icon" />{JOIN.soon}</p>}
+          </div>
         </div>
         <Peel className="join-tape" src={LIME_TAPE} width="20vw" height="5.178vw" back="lime" peelIn={1.08} />
       </div>

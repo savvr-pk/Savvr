@@ -1,73 +1,11 @@
+/* The hero always fits one screen, so its sizes use --u, which follows the shorter side. */
 .hero-section {
+  --u: min(1vw, 1.6svh);
+  z-index: 2;
   background: var(--canvas);
-  width: 100%;
-  height: 178.139vw;
-  position: relative;
-  overflow-x: clip;
-}
-
-.hero-section .hero-wrapper {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-
-.hero-section h2 {
-  color: var(--craft-ink);
-  font-family: var(--font-heading);
-  letter-spacing: -.182vw;
-  z-index: 10;
-  font-size: 6.071vw;
-  font-weight: var(--weight-heading);
-  line-height: .79;
-}
-
-#boxes {
-  z-index: 1;
-  width: 40vw;
-  filter: drop-shadow(.8vw 1.2vw var(--drop-blur) var(--drop-ink));
-  position: absolute;
-  bottom: 1vw;
-  right: 1.5vw;
-}
-
-#print {
-  width: 47vw;
-  filter: drop-shadow(.5vw .8vw var(--drop-blur) var(--drop-ink));
-  position: absolute;
-  bottom: 19vw;
-  left: -8vw;
-}
-
-.cardboard-wrapper {
-  z-index: 0;
-  width: 51.369vw;
-  height: 65.452vw;
-  position: absolute;
-  top: 74.542vw;
-  right: 0;
-}
-
-.cardboard-wrapper h2 {
-  max-width: 34.442vw;
-  position: absolute;
-  top: 7.778vw;
-  left: 11.028vw;
-  transform: rotate(-.628deg);
-}
-
-.cardboard-wrapper img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-}
-
-.hero-section .top {
-  --arc-paint: var(--brand);
-  width: 100%;
-  height: 52.083vw;
+  color: var(--brand-ink);
+  height: 100svh;
+  min-height: 420px;
   position: relative;
 }
 
@@ -76,123 +14,98 @@
   opacity: .2;
   pointer-events: none;
   background-image: var(--paper-grain);
-  background-repeat: repeat-y;
   background-size: 100%;
   position: absolute;
   inset: 0;
 }
 
-.hero-section .corner-mark {
-  font-family: var(--font-heading);
-  color: var(--brand-ink);
-  letter-spacing: -.042vw;
-  text-transform: uppercase;
-  padding-left: .85vw;
-  font-size: 1.389vw;
-  font-style: normal;
-  font-weight: var(--weight-label);
-  line-height: 1.25vw;
-  position: absolute;
-  top: .9vw;
-  left: .65vw;
+.hero-sheet {
+  --arc-paint: var(--brand);
+  bottom: calc(var(--u) * 3);
 }
 
-.hero-section .corner-mark .line {
-  align-items: flex-end;
-  display: flex;
-}
-
-.hero-section .corner-perf {
-  opacity: .9;
-  background-image: radial-gradient(circle,currentColor 42%,#0000 45%);
-  background-repeat: repeat-y;
-  background-size: 100% .35vw;
-  width: .2vw;
-  position: absolute;
-  top: .12vw;
-  bottom: .12vw;
-  left: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-
-  .hero-section .corner-perf {
-    clip-path: inset(0 0 100%);
-  }
-
-}
-
-.hero-section .title {
-  --hero-mark-w: 14.4vw;
-  --hero-mark-h: calc(var(--hero-mark-w) / (var(--logo-ratio)));
-  --hero-mark-lift: .4vw;
+.hero-copy {
+  z-index: 1;
+  text-align: center;
   flex-direction: column;
   align-items: center;
-  gap: .3em;
-  padding-top: 5.4vw;
+  padding-top: calc(var(--u) * 1.6);
   display: flex;
   position: relative;
 }
 
-.hero-section .h4 {
-  --kicker-gap: 18vw;
+.hero-kicker {
   font-family: var(--font-heading);
-  color: var(--brand-ink);
-  letter-spacing: -.094vw;
-  gap: calc(var(--kicker-gap) / 2);
+  letter-spacing: -.03em;
   justify-content: center;
   align-items: center;
-  font-size: 2.347vw;
+  gap: calc(var(--u) * 1.5);
+  font-size: calc(var(--u) * 2.1);
   font-weight: var(--weight-heading);
-  line-height: .71;
-  display: inline-flex;
+  line-height: .8;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
 }
 
-.hero-section .hero-mark-slot {
-  width: 0;
-  height: 0;
+.hero-kicker .half {
+  display: flex;
+}
+
+.hero-kicker .half:first-of-type {
+  justify-content: flex-end;
+}
+
+.hero-mark-slot {
+  width: calc(var(--u) * 14);
   display: block;
-  position: relative;
 }
 
-.hero-section .hero-mark {
-  margin-left: calc(var(--hero-mark-w) / -2);
-  margin-top: calc(var(--hero-mark-h) / -2 - var(--hero-mark-lift));
-  width: var(--hero-mark-w);
-  height: var(--hero-mark-h);
-  z-index: 1;
-  pointer-events: none;
+.hero-mark {
+  aspect-ratio: var(--logo-ratio);
+  width: 100%;
   max-width: none;
+}
+
+/* The curling sticker is a WebGL layer laid exactly over .hero-mark. */
+.hero-logo-stage {
+  z-index: 2;
+  pointer-events: none;
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 0;
 }
 
-.hero-section .h1 {
-  letter-spacing: 0;
-  color: var(--brand-ink);
-  text-align: center;
-  font-size: 17.2vw;
+.hero-logo-stage canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-title {
+  margin-top: calc(var(--u) * 1.3);
+  font-size: calc(var(--u) * 9);
   font-weight: var(--weight-heading);
-  line-height: .73;
+  line-height: .79;
 }
 
-.hero-section .h1 .line,
-.hero-section .h4 .half {
+.hero-title-tall {
+  display: none;
+}
+
+.hero-title-wide,
+.hero-title-tall {
+  --arc-drop: .07em;
+  --arc-tilt: 4deg;
+}
+
+.hero-title .line {
   justify-content: center;
   align-items: flex-end;
   display: flex;
 }
 
-.hero-section .warped-text {
-  --arc-drop: 1.2vw;
-  --arc-tilt: 7deg;
-}
-
-.hero-section .h1 .line .clip {
-  --u: calc(2 * var(--i) / (var(--letters) - 1) - 1);
+.hero-title .line .clip {
+  --u1: calc(2 * var(--i) / (var(--letters) - 1) - 1);
   transform-origin: 50% 100%;
-  transform: translate(var(--dx,0px), calc(var(--arc-drop) * (1 - var(--u) * var(--u)) + var(--dy,0px))) rotate(calc(var(--arc-tilt) * var(--u) * -1 + var(--dr,0deg)));
+  transform: translate(0, calc(var(--arc-drop) * (1 - var(--u1) * var(--u1)))) rotate(calc(var(--arc-tilt) * var(--u1) * -1));
 }
 
 .hero-section .clip {
@@ -212,8 +125,120 @@
   transform: none;
 }
 
-.hero-section .h2 .word {
-  display: inline-flex;
+.hero-pitch {
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(var(--u) * 1.7);
+  display: flex;
+}
+
+.hero-tagline {
+  font-family: var(--font-heading);
+  letter-spacing: -.02em;
+  font-size: calc(var(--u) * 2.3);
+  font-weight: var(--weight-heading);
+  line-height: 1;
+}
+
+.hero-lede {
+  max-width: calc(var(--u) * 60);
+  margin: calc(var(--u) * .5) 0 calc(var(--u) * 1.5);
+  font-size: max(14px, calc(var(--u) * 1.5));
+  font-weight: var(--weight-body);
+  line-height: 1.35;
+}
+
+.hero-pitch .pill {
+  --pill-size: max(16px, calc(var(--u) * 1.75));
+}
+
+.hero-bag {
+  /* The whole bag stands in the space under the button. */
+  --bag: clamp(var(--u) * 18, (100svh - var(--u) * 41.6) / 1.104, var(--u) * 32);
+  width: var(--bag);
+  margin-left: calc(var(--bag) / -2);
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: 50% 80%;
+  position: absolute;
+  bottom: calc(var(--u) * 1.4);
+  left: 50%;
+}
+
+.hero-bag img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(calc(var(--u) * .5) calc(var(--u) * .7) var(--drop-blur) var(--drop-ink));
+  transform-origin: 50% 90%;
+}
+
+/* Phones and portrait tablets: three lines of headline, taller stack. */
+@media (max-aspect-ratio: 1/1) {
+
+  .hero-section {
+    --u: min(1vw, .53svh);
+    min-height: 480px;
+  }
+
+  .hero-sheet {
+    bottom: calc(var(--u) * 14);
+  }
+
+  .hero-copy {
+    padding-top: calc(var(--u) * 8);
+  }
+
+  .hero-kicker {
+    column-gap: calc(var(--u) * 2);
+    row-gap: calc(var(--u) * 2);
+    grid-template-columns: 1fr 1fr;
+    font-size: calc(var(--u) * 6);
+  }
+
+  .hero-mark-slot {
+    order: -1;
+    width: calc(var(--u) * 34);
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .hero-title {
+    margin-top: calc(var(--u) * 4);
+    font-size: calc(var(--u) * 15.6);
+    line-height: .8;
+  }
+
+  .hero-title-wide {
+    display: none;
+  }
+
+  .hero-title-tall {
+    display: block;
+  }
+
+  .hero-pitch {
+    margin-top: calc(var(--u) * 4);
+  }
+
+  .hero-tagline {
+    font-size: calc(var(--u) * 6);
+  }
+
+  .hero-lede {
+    max-width: calc(var(--u) * 84);
+    margin: calc(var(--u) * 1.4) 0 calc(var(--u) * 4);
+    font-size: max(14px, calc(var(--u) * 4));
+  }
+
+  .hero-pitch .pill {
+    --pill-size: max(17px, calc(var(--u) * 5.4));
+  }
+
+  .hero-bag {
+    --bag: clamp(var(--u) * 48, (100svh - var(--u) * 126) / 1.104, var(--u) * 84);
+    bottom: calc(var(--u) * 5);
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -222,302 +247,4 @@
     transform: none;
   }
 
-}
-
-.hero-section .hero-bag {
-  --bag-box: 27vw;
-  margin-left: calc(var(--bag-box) / -2);
-  width: var(--bag-box);
-  transform-origin: 50% calc(var(--bag-box) / 2);
-  z-index: 10;
-  z-index: 2;
-  pointer-events: none;
-  position: absolute;
-  top: 35.6vw;
-  bottom: -12vw;
-  left: 50%;
-}
-
-.hero-section .hero-bag canvas {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-}
-
-/* Stands in until the 3D bag is ready. */
-.hero-section .hero-bag img {
-  width: 78%;
-  transition: opacity .25s;
-  position: absolute;
-  top: calc(var(--bag-box) * .115);
-  left: 11%;
-}
-
-.hero-section .hero-bag.is-live img {
-  opacity: 0;
-}
-
-.hero-pitch {
-  z-index: 3;
-  --pill-bg: var(--brand-ink);
-  --pill-ink: var(--brand);
-  color: var(--brand-ink);
-  justify-content: space-between;
-  align-items: flex-start;
-  display: flex;
-  position: absolute;
-  top: 33.6vw;
-  left: 4.4vw;
-  right: 4.4vw;
-}
-
-.hero-lede {
-  max-width: 24vw;
-  font-size: max(15px, 1.36vw);
-  font-weight: var(--weight-body);
-  line-height: 1.32;
-}
-
-.hero-actions {
-  flex-direction: column;
-  align-items: stretch;
-  gap: .9vw;
-  display: flex;
-}
-
-.hero-section .sticky-note {
-  aspect-ratio: 1/.94;
-  z-index: 2;
-  pointer-events: none;
-  width: 30vw;
-  position: absolute;
-  top: 64vw;
-  left: 4.5vw;
-  rotate: 3deg;
-}
-
-.hero-section .sticky-note canvas {
-  width: 100%;
-  height: 100%;
-}
-
-#clip {
-  z-index: 1;
-  width: 9vw;
-  height: auto;
-  rotate: 14deg;
-  filter: drop-shadow(.24vw .62vw var(--drop-blur) var(--drop-ink));
-  position: absolute;
-  top: 82vw;
-  left: 5vw;
-}
-
-#tape-on-note {
-  --tape-w: 13vw;
-  --tape-h: calc(var(--tape-w) * .1656);
-  z-index: 5;
-  width: var(--tape-w);
-  position: absolute;
-  top: 67.55vw;
-  left: 14vw;
-}
-
-#tape-on-print {
-  --tape-w: 17vw;
-  --tape-h: calc(var(--tape-w) * .4763);
-  width: var(--tape-w);
-  position: absolute;
-  top: 107vw;
-  left: 22vw;
-}
-
-#tape-top {
-  z-index: 10;
-  width: 34vw;
-  height: 8.8vw;
-  position: absolute;
-  top: 68vw;
-  right: -5vw;
-}
-
-@media (min-width: 744px) and (max-width: 1279px) {
-
-  .hero-section .corner-mark {
-    font-size: max(11px,1.389vw);
-    line-height: max(10px,1.25vw);
-  }
-
-}
-
-@media (max-width: 743px) {
-
-  .hero-section {
-    height: 392vw;
-  }
-
-  .hero-section .top {
-    height: 170vw;
-  }
-
-  .hero-section .h1 {
-    font-size: 24.6vw;
-    line-height: .74;
-  }
-
-  .hero-section .h1 .clip {
-    margin-bottom: -.04em;
-    padding-bottom: .04em;
-  }
-
-  .hero-section .warped-text {
-    --arc-drop: 2vw;
-    --arc-tilt: 5deg;
-  }
-
-  .hero-section .title {
-    --hero-mark-w: 37vw;
-    --hero-mark-lift: -.5vw;
-    gap: 5vw;
-    padding-top: 40vw;
-  }
-
-  .hero-section .h4 {
-    --kicker-gap: 43vw;
-    letter-spacing: -.24vw;
-    font-size: 6.4vw;
-    position: relative;
-  }
-
-  .hero-section .hero-mark-slot {
-    position: static;
-  }
-
-  .hero-section .corner-mark {
-    letter-spacing: -.12vw;
-    padding-left: 2.8vw;
-    font-size: 3.8vw;
-    line-height: 3.6vw;
-    top: 3vw;
-    left: 2.4vw;
-  }
-
-  .hero-section .corner-perf {
-    background-size: 100% 1.15vw;
-    width: .62vw;
-    top: .4vw;
-    bottom: .4vw;
-  }
-
-  .hero-section .hero-bag {
-    --bag-box: 60vw;
-    top: 135vw;
-    bottom: -8vw;
-    left: 50%;
-  }
-
-  .hero-section .sticky-note {
-    width: 55vw;
-    top: 216vw;
-    left: -5vw;
-  }
-
-  #tape-on-note {
-    --tape-w: 20.3vw;
-    top: 222.7vw;
-    left: 12.35vw;
-  }
-
-  #clip {
-    width: 15vw;
-    top: 246vw;
-    left: 1.5vw;
-  }
-
-  .hero-section .cardboard-wrapper {
-    width: 99.7436vw;
-    height: 99.7436vw;
-    top: 230vw;
-    right: -48vw;
-  }
-
-  .hero-section .cardboard-wrapper h2 {
-    max-width: 33vw;
-    display: none;
-    top: 8vw;
-    left: 22vw;
-  }
-
-  .hero-pitch {
-    flex-direction: column;
-    align-items: center;
-    gap: 5vw;
-    position: static;
-  }
-
-  .hero-lede {
-    text-align: center;
-    max-width: 82vw;
-    font-size: 4.2vw;
-  }
-
-  .hero-actions {
-    flex-direction: row;
-    gap: 2.4vw;
-  }
-
-  #tape-top {
-    width: 46vw;
-    height: 11.9vw;
-    top: 224vw;
-    right: -9vw;
-  }
-
-  .hero-section h2 {
-    letter-spacing: -.22vw;
-    font-size: 5.8vw;
-    line-height: .84;
-  }
-
-  #print {
-    width: 88vw;
-    bottom: -5vw;
-    left: -37vw;
-  }
-
-  #tape-on-print {
-    --tape-w: 24.9vw;
-    top: 304.3vw;
-    left: 14.2vw;
-  }
-
-  #boxes {
-    width: 70vw;
-    bottom: 2vw;
-    right: -14vw;
-  }
-
-}
-
-/* The peeling logo is a WebGL layer laid exactly over .hero-mark. */
-.pl-stage {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.pl-stage canvas {
-  width: 100%;
-  height: 100%;
-}
-
-.pl-hit {
-  position: absolute;
-  left: 0;
-  top: 0;
-  pointer-events: auto;
-  touch-action: manipulation;
 }

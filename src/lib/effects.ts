@@ -197,42 +197,25 @@ export function initHeadline(root: HTMLElement, selector: string, start: string,
   };
 }
 
+/** Elements with data-rise come up as they enter, a few at a time. */
+export function initRise(root: HTMLElement): Cleanup {
+  const items = all(root, "[data-rise]");
+  if (!items.length || reducedMotion()) return noop;
+  gsap.set(items, { autoAlpha: 0, y: 48 });
+  const triggers = ScrollTrigger.batch(items, {
+    start: "top 88%", once: true,
+    onEnter: (els) => void gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.09, ease: "back.out(1.5)" }),
+  });
+  return () => triggers.forEach((t) => t.kill());
+}
+
 export function chipFlip(el: HTMLElement, delay = 0) {
   const { from, perspective, duration, ease } = MOTION.chip;
   gsap.set(el, { autoAlpha: 0, rotateY: from, transformPerspective: perspective });
   return gsap.to(el, { autoAlpha: 1, rotateY: 0, duration, ease, delay, paused: true });
 }
 
-/** Elements with data-parallax drift against the scroll, eased. */
-export function initParallax(root: HTMLElement): Cleanup {
-  if (reducedMotion()) return noop;
-  const items = all(root, "[data-parallax]").map((el) => ({
-    el, factor: Number(el.dataset.parallax), ease: Number(el.dataset.parallaxEase ?? 6), centre: 0, y: NaN,
-  }));
-  let visible = true;
-  const measure = () => items.forEach((i) => (i.centre = docTop(i.el) + i.el.offsetHeight / 2));
-  const tick = (_: number, dt: number) => {
-    if (!visible) return;
-    const mid = window.scrollY + window.innerHeight / 2;
-    for (const i of items) {
-      const target = (mid - i.centre) * i.factor;
-      i.y = Number.isNaN(i.y) ? target : i.y + (target - i.y) * (1 - Math.exp(-i.ease * Math.min(dt / 1000, 0.1)));
-      i.el.style.transform = `translate3d(0, ${Math.round(2 * i.y) / 2}px, 0)`;
-    }
-  };
-  measure();
-  const ro = new ResizeObserver(measure);
-  ro.observe(root);
-  const offs = [onViewport(measure), whileVisible(root, (on) => (visible = on))];
-  gsap.ticker.add(tick);
-  return () => {
-    gsap.ticker.remove(tick);
-    ro.disconnect();
-    offs.forEach((f) => f());
-  };
-}
-
-/** Pointer position, updated passively. Shared by the 3D scenes. */
+/** Pointer position, updated passively. */
 export function trackPointer(cb: (x: number, y: number) => void): Cleanup {
   if (!canHover()) return noop;
   const move = (e: PointerEvent) => cb(e.clientX, e.clientY);

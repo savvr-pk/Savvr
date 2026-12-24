@@ -6,6 +6,7 @@
   background: var(--canvas);
   color: var(--brand-ink);
   position: relative;
+  overflow-x: clip;
 }
 
 .pitch-row {
@@ -34,7 +35,7 @@
 .pitch-title {
   letter-spacing: -.02em;
   margin: 1.6vw -8vw 2.4vw -.4vw;
-  font-size: 14.6vw;
+  font-size: 12.8vw;
   font-weight: var(--weight-heading);
   line-height: .8;
 }
@@ -124,6 +125,7 @@
   padding: 11vw 5vw calc(8vw + var(--curve-depth));
   display: grid;
   position: relative;
+  overflow-x: clip;
 }
 
 .steps:before {
@@ -221,6 +223,7 @@
   --money-ink: #3b2f00;
   background-color: var(--bg);
   color: var(--money-ink);
+  overflow-x: clip;
 }
 
 .money:before {
@@ -389,6 +392,7 @@
   background-color: var(--brand);
   color: var(--brand-ink);
   z-index: 14;
+  overflow-x: clip;
 }
 
 .contact:before {
@@ -595,7 +599,7 @@
 
   .pitch-title {
     margin: 9vw -4vw 6vw -.5vw;
-    font-size: 25.4vw;
+    font-size: 22.4vw;
   }
 
   .pitch-lede {

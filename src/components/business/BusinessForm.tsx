@@ -62,7 +62,7 @@ export function BusinessForm() {
 
   return (
     <Reveal className="contact arc-bite" id="contact">
-      <div className="contact-row">
+      <div className="contact-row" data-cta>
         <div className="contact-side">
           <h2 className="contact-title">{FORM.title.map((line) => <span key={line}>{line} </span>)}</h2>
           <p>{FORM.text}</p>

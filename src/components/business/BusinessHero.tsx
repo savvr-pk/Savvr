@@ -42,7 +42,7 @@ export function BusinessHero() {
             ))}
           </h1>
           <p className="pitch-lede">{PITCH.lede}</p>
-          <div className="pitch-actions">
+          <div className="pitch-actions" data-cta>
             <PillButton href="#contact">{PITCH.cta}</PillButton>
             <PillButton href={HELLO_LINK} look="outline" icon={WhatsAppIcon}>{PITCH.chat}</PillButton>
           </div>

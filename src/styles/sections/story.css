@@ -1,0 +1,266 @@
+/* "What is Savvr", told in four parts. */
+.tale {
+  --u: min(1vw, 1.6 * var(--screen-lg) / 100);
+  background: var(--canvas);
+  color: var(--brand);
+  position: relative;
+}
+
+.tale:before {
+  content: "";
+  opacity: .2;
+  pointer-events: none;
+  background: var(--paper-grain) repeat-y;
+  background-size: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.tale-track {
+  position: relative;
+}
+
+/* ---- One part: big words with a photo taped in, then a sentence beside a second photo ---- */
+.tale-title {
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  font-size: calc(var(--u) * 10.5);
+  font-weight: var(--weight-heading);
+  line-height: .82;
+}
+
+.tale-title > span {
+  display: flex;
+}
+
+.tale-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tale-beat {
+  width: max-content;
+  max-width: 100vw;
+}
+
+.tale-words {
+  letter-spacing: -.015em;
+  font-size: calc(var(--u) * 14.5);
+  font-weight: var(--weight-heading);
+  line-height: .84;
+}
+
+.tale-line {
+  align-items: center;
+  column-gap: .2em;
+  display: flex;
+}
+
+.tale-beat[data-mirror=true] .tale-line {
+  justify-content: flex-end;
+}
+
+.tale-word {
+  display: flex;
+}
+
+.tale .clip {
+  flex: none;
+  margin: -.2em -.06em 0;
+  padding: .2em .06em 0;
+  display: block;
+  overflow: hidden;
+}
+
+.tale .char {
+  display: block;
+}
+
+.tale-shot {
+  display: block;
+  position: relative;
+  flex: none;
+}
+
+.tale-shot > img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: .12em;
+  box-shadow: .018em .026em var(--drop-blur) var(--drop-ink);
+  width: 100%;
+  height: auto;
+}
+
+.tale-shot--inline {
+  --shot: calc(var(--u) * 13);
+  z-index: 1;
+  width: var(--shot);
+  font-size: var(--shot);
+  margin: -.1em 0;
+}
+
+.tale-shot--inline > img {
+  rotate: 5deg;
+}
+
+.tale-shot--big {
+  --shot: calc(var(--u) * 22);
+  width: var(--shot);
+  font-size: var(--shot);
+}
+
+.tale-shot--big > img {
+  rotate: -3deg;
+}
+
+.tale-tape {
+  --peel: 1;
+  z-index: 1;
+  width: .46em;
+  position: absolute;
+  top: -.05em;
+  left: 27%;
+}
+
+.tale-more {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+  margin-top: calc(var(--u) * 2.6);
+  display: flex;
+}
+
+.tale-beat[data-mirror=true] .tale-more {
+  flex-direction: row-reverse;
+}
+
+.tale-text {
+  color: var(--paper);
+  width: calc(var(--u) * 41);
+  font-size: calc(var(--u) * 2.35);
+  font-weight: var(--weight-body);
+  line-height: 1.34;
+  letter-spacing: -.01em;
+}
+
+/* ---- Without the animation: a column ---- */
+.tale:not(.is-live) .tale-canvas {
+  padding: 13vw 0 calc(var(--curve-depth) + 9vw);
+}
+
+.tale:not(.is-live) .tale-stop {
+  margin: 0 auto calc(var(--u) * 9);
+}
+
+.tale:not(.is-live) .tale-title > span {
+  justify-content: center;
+}
+
+/* ---- With it: everything is placed on a canvas and a camera moves over it ----
+   --x and --y are the centre of each part, in --u, from the middle of the first screen. */
+.tale.is-live .tale-track {
+  height: calc(var(--screen-lg) + var(--tale-run, 0px));
+}
+
+.tale.is-live .tale-stage {
+  height: var(--screen-lg);
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.tale.is-live .tale-canvas {
+  will-change: transform;
+  position: absolute;
+  inset: 0;
+}
+
+.tale.is-live .tale-stop {
+  position: absolute;
+  top: calc(50% + var(--y) * var(--u));
+  left: calc(50% + var(--x) * var(--u));
+  transform: translate(-50%, -50%);
+}
+
+.tale-title { --x: 0; --y: 0; }
+.tale-beat:nth-child(1) { --x: -3; --y: 37; }
+.tale-beat:nth-child(2) { --x: 14; --y: 101; }
+.tale-beat:nth-child(3) { --x: -6; --y: 165; }
+.tale-beat:nth-child(4) { --x: 8; --y: 229; }
+
+.tale[data-direction=horizontal] {
+  .tale-beat:nth-child(1) { --x: 6; --y: 37; }
+  .tale-beat:nth-child(2) { --x: 116; --y: 66; }
+  .tale-beat:nth-child(3) { --x: 220; --y: 38; }
+  .tale-beat:nth-child(4) { --x: 322; --y: 62; }
+}
+
+/* ---- Phones and portrait tablets ---- */
+@media (max-aspect-ratio: 1/1) {
+
+  .tale {
+    --u: min(1vw, .5 * var(--screen-lg) / 100);
+  }
+
+  .tale-title {
+    font-size: calc(var(--u) * 15);
+  }
+
+  .tale-beat {
+    width: calc(var(--u) * 90);
+  }
+
+  .tale-words {
+    font-size: calc(var(--u) * 21.5);
+  }
+
+  .tale-line {
+    flex-wrap: wrap;
+  }
+
+  .tale-shot--inline {
+    --shot: calc(var(--u) * 20);
+  }
+
+  .tale-shot--big {
+    --shot: calc(var(--u) * 46);
+  }
+
+  .tale-more,
+  .tale-beat[data-mirror=true] .tale-more {
+    flex-direction: column;
+    gap: calc(var(--u) * 8);
+    margin-top: calc(var(--u) * 5);
+  }
+
+  .tale-beat[data-mirror=true] .tale-line {
+    justify-content: flex-start;
+  }
+
+  .tale-text {
+    width: 100%;
+    font-size: calc(var(--u) * 5.2);
+  }
+
+  .tale-more .tale-shot--big {
+    align-self: flex-end;
+  }
+
+  .tale-beat[data-mirror=true] .tale-shot--big {
+    align-self: flex-start;
+  }
+
+  .tale-beat:nth-child(1) { --x: 0; --y: 92; }
+  .tale-beat:nth-child(2) { --x: 0; --y: 262; }
+  .tale-beat:nth-child(3) { --x: 0; --y: 428; }
+  .tale-beat:nth-child(4) { --x: 0; --y: 594; }
+
+  .tale[data-direction=horizontal] {
+    .tale-beat:nth-child(1) { --x: 0; --y: 92; }
+    .tale-beat:nth-child(2) { --x: 108; --y: 122; }
+    .tale-beat:nth-child(3) { --x: 216; --y: 88; }
+    .tale-beat:nth-child(4) { --x: 324; --y: 116; }
+  }
+
+}

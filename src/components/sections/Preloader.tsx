@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { LOGO } from "@/content/site";
 import { gsap, isHeld, reducedMotion, release, startSweep } from "@/lib/motion";
-import type { BagId } from "@/types/content";
+import type { Tone } from "@/types/content";
 
-const LAYERS: BagId[] = ["sweet", "crusty", "flaky", "savoury", "cosy", "gooey"];
+const LAYERS: Tone[] = ["coral", "orange", "yellow", "lime", "sky", "blue"];
 const COLS = 64;
 const BEND = 1.85;
 
@@ -78,7 +78,6 @@ export function Preloader() {
   useEffect(() => {
     const root = ref.current!;
     if (!isHeld() || reducedMotion()) return release();
-    history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
     const mark = root.querySelector<HTMLElement>(".preloader-mark")!;
     const sheets = [root.querySelector(".preloader-sheet"), ...root.querySelectorAll(".preloader-layer")];
@@ -110,7 +109,6 @@ export function Preloader() {
     tl.call(startSweep, undefined, at + 0.33 * end)
       .call(release, undefined, at + 0.55 * end)
       .set(root, { visibility: "hidden" })
-      .call(() => void (history.scrollRestoration = "auto"))
       .call(() => gsap.ticker.remove(draw));
     return () => {
       gsap.ticker.remove(draw);
@@ -122,7 +120,7 @@ export function Preloader() {
   return (
     <div ref={ref} className="site-preloader" aria-hidden="true">
       {LAYERS.map((id, i) => (
-        <div key={id} className="preloader-layer arc-cut" data-bag={id} style={{ background: "var(--bg)", zIndex: LAYERS.length - i }} />
+        <div key={id} className="preloader-layer arc-cut" data-tone={id} style={{ background: "var(--bg)", zIndex: LAYERS.length - i }} />
       ))}
       <div className="preloader-sheet arc-cut" style={{ zIndex: LAYERS.length + 1 }}>
         <div className="preloader-mark" />

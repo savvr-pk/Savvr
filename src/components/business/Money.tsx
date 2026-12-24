@@ -1,14 +1,14 @@
 import { Peel } from "@/components/ui/Peel";
 import { COMMISSION, MONEY } from "@/content/business";
 import { LIME_TAPE, MARK } from "@/content/site";
-import { rupees } from "@/lib/lettering";
+import { rupees } from "@/lib/money";
 import { Reveal } from "./Reveal";
 
 export function Money() {
   const { item, price, small, title } = MONEY.receipt;
   const fee = Math.round((price * COMMISSION) / 100);
   return (
-    <Reveal className="money arc-bite" id="cost" data-bag="flaky">
+    <Reveal className="money arc-bite" id="cost" data-tone="yellow">
       <div className="money-row">
         <div>
           <h2 className="money-title">

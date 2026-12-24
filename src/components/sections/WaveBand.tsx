@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import { BAND } from "@/content/home";
 import { clamp, gsap, reducedMotion, whileVisible } from "@/lib/motion";
 
-const BAND_BADGES = ["crusty", "sweet", "gooey"].map((id) => `/savvr/badges/${id}.svg`);
-const GAP = " ".repeat(6);
-const PHRASE = `${BAND.head}${GAP}${BAND.tail}   `;
+/* A picture of food sits in the gap after each phrase. */
+const GAP = " ".repeat(7);
+const PHRASE = `${BAND.text}${GAP}`;
 const REPEATS = 6;
 /* A sine-like ribbon, drawn well past both edges so the text can travel along it. */
 const PATH = `M -3200,330 ${Array.from({ length: 14 }, (_, i) => {
@@ -14,16 +14,16 @@ const PATH = `M -3200,330 ${Array.from({ length: 14 }, (_, i) => {
   return `Q ${x + 400},${i % 2 ? 200 : 460} ${x + 800},330`;
 }).join(" ")}`;
 
-/** Text riding a ribbon of tape. Its speed follows the scroll. */
+/** One sentence riding a ribbon of tape. Its speed follows the scroll. */
 export function WaveBand() {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = ref.current!;
     const path = root.querySelector<SVGPathElement>("defs path")!;
     const text = root.querySelector<SVGTextElement>("text")!;
     const run = root.querySelector<SVGTextPathElement>("textPath")!;
-    const badges = Array.from(root.querySelectorAll<SVGImageElement>(".band-badge"));
+    const foods = Array.from(root.querySelectorAll<SVGImageElement>(".band-food"));
     let tween: gsap.core.Tween | null = null;
     let tick: (() => void) | null = null;
     let off: (() => void) | null = null;
@@ -33,7 +33,7 @@ export function WaveBand() {
       if (dead) return;
       const length = path.getTotalLength();
       const phrase = text.getSubStringLength(0, PHRASE.length);
-      const slot = text.getSubStringLength(0, BAND.head.length) + text.getSubStringLength(BAND.head.length, GAP.length) / 2;
+      const slot = text.getSubStringLength(0, BAND.text.length) + text.getSubStringLength(BAND.text.length, GAP.length) / 2;
       let lo = 0, hi = length;
       for (let i = 0; i < 40; i++) {
         const mid = (lo + hi) / 2;
@@ -43,7 +43,7 @@ export function WaveBand() {
       const start = lo + 40;
       const place = (offset: number) => {
         run.setAttribute("startOffset", String(offset));
-        badges.forEach((b, i) => {
+        foods.forEach((b, i) => {
           const at = offset + i * phrase + slot;
           if (at < 0 || at > length) return void (b.style.visibility = "hidden");
           const p = path.getPointAtLength(at), a = path.getPointAtLength(at - 8), c = path.getPointAtLength(at + 8);
@@ -55,7 +55,9 @@ export function WaveBand() {
       if (reducedMotion()) return;
 
       const s = { at: start };
-      tween = gsap.to(s, { at: start - phrase, duration: phrase / 120, ease: "none", repeat: -1, paused: true, onUpdate: () => place(s.at) });
+      // One loop is one of each picture, so none of them changes when it starts over.
+      const loop = phrase * BAND.food.length;
+      tween = gsap.to(s, { at: start - loop, duration: loop / 120, ease: "none", repeat: -1, paused: true, onUpdate: () => place(s.at) });
       let lastY = window.scrollY, speed = 0.9, visible = false;
       tick = () => {
         const dy = window.scrollY - lastY;
@@ -80,7 +82,7 @@ export function WaveBand() {
   }, []);
 
   return (
-    <section ref={ref} className="wave-band" aria-hidden="true">
+    <div ref={ref} className="wave-band" aria-hidden="true">
       <svg viewBox="-80 60 1760 540" preserveAspectRatio="xMidYMid slice">
         <defs>
           <path id="wave-band-path" d={PATH} fill="none" />
@@ -95,10 +97,10 @@ export function WaveBand() {
           </textPath>
         </text>
         {Array.from({ length: REPEATS }, (_, i) => (
-          <image key={i} className="band-badge" href={BAND_BADGES[i % BAND_BADGES.length]} x="-75" y="-75" width="150" height="150" />
+          <image key={i} className="band-food" href={BAND.food[i % BAND.food.length]} x="-95" y="-95" width="190" height="190" />
         ))}
         <use href="#wave-band-path" className="band-tape-grain" />
       </svg>
-    </section>
+    </div>
   );
 }

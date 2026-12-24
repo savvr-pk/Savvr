@@ -39,6 +39,8 @@ html {
   -webkit-text-size-adjust: 100%;
   scrollbar-gutter: stable;
   overflow-x: clip;
+  /* how-motion.ts corrects the scroll position itself when the section folds up. */
+  overflow-anchor: none;
 }
 
 ::-webkit-scrollbar {

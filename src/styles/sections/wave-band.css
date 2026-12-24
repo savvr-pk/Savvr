@@ -1,19 +1,17 @@
 .wave-band {
-  width: 100%;
-  height: 16.875vw;
-  margin-top: -16.875vw;
+  height: 25vw;
+  margin: 1.5vw -6vw 3vw;
   position: relative;
   overflow-x: clip;
 }
 
 .wave-band svg {
   aspect-ratio: 1760/540;
-  z-index: 11;
   width: calc(100% + 10vw);
   max-width: none;
   display: block;
   position: absolute;
-  top: 0;
+  top: -2vw;
   left: -5vw;
   transform: rotate(-3.5deg);
 }
@@ -26,13 +24,13 @@
 
 .wave-band .band-text {
   font-family: var(--font-heading);
-  letter-spacing: .02em;
+  letter-spacing: .01em;
   fill: var(--brand-ink);
-  font-size: 155px;
+  font-size: 150px;
   font-weight: var(--weight-heading);
 }
 
-.wave-band .band-badge {
+.wave-band .band-food {
   visibility: hidden;
 }
 
@@ -47,8 +45,8 @@
 @media (max-width: 743px) {
 
   .wave-band {
-    height: 33.75vw;
-    margin-top: -33.75vw;
+    height: 52vw;
+    margin: 6vw -5vw 5vw;
   }
 
   .wave-band svg {

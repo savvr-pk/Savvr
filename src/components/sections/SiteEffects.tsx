@@ -44,6 +44,16 @@ export function SiteEffects() {
     };
   }, []);
 
+  // A refresh starts at the top (see BOOT_SCRIPT). Going back to an earlier page still returns to where
+  // you were, and that has to be switched on before leaving it.
+  useEffect(() => {
+    const leave = (e: MouseEvent) => {
+      if ((e.target as Element).closest?.('a[href^="/"]')) ScrollTrigger.clearScrollMemory("auto");
+    };
+    document.addEventListener("click", leave, true);
+    return () => document.removeEventListener("click", leave, true);
+  }, []);
+
   // Each page has its own height, and the story pins itself, so measure before going to a #section.
   useEffect(() => {
     let frame = 0;

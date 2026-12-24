@@ -11,13 +11,10 @@
   --join-ink: var(--brand);
   --join-arc: var(--curve-depth);
   width: 100%;
-  padding: var(--join-pad-y) var(--join-pad-x) calc(var(--join-pad-y) + var(--join-arc));
+  z-index: 12;
+  padding: calc(var(--join-pad-y) + var(--join-arc)) var(--join-pad-x) calc(var(--join-pad-y) + var(--join-arc));
   background: var(--join-bg);
   position: relative;
-}
-
-.join {
-  margin-top: -1px;
 }
 
 .join:before {
@@ -146,7 +143,6 @@
 @media (max-width: 743px) {
 
   .join {
-    z-index: 12;
     --join-pad-x: 5vw;
     --join-pad-y: 11vw;
     --join-gap: 3vw;

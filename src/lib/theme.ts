@@ -10,7 +10,7 @@ export const COLOUR_ROLES = [
   { token: "--canvas-deep", label: "Canvas deep", use: "Small print chips that sit on Canvas." },
   { token: "--paper", label: "Paper", use: "The menu sheet and its tab." },
   { token: "--craft-ink", label: "Craft ink", use: "Type printed on cardboard." },
-  { token: "--stage-bg", label: "Stage", use: "The bag stage before a bag loads." },
+  { token: "--stage-bg", label: "Stage", use: "The default accent surface." },
 ];
 
 const NO_EDITS: TokenEdits = {};
@@ -19,6 +19,8 @@ const CHANGED = "savvr:token-edits";
 
 /* Runs before first paint, so saved edits never flash and the preloader holds the home page. */
 export const BOOT_SCRIPT = `(function(){var h=document.documentElement;
+var n=performance.getEntriesByType("navigation")[0];history.scrollRestoration="manual";
+if(location.hash&&n&&n.type==="reload")history.replaceState(history.state,"",location.pathname+location.search);
 if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.dataset.loading="";
 try{var t=JSON.parse(localStorage.getItem("${KEY}")||"null");for(var k in t)h.style.setProperty(k,t[k])}catch(e){}})()`;
 

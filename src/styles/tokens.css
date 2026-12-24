@@ -2,15 +2,13 @@
    DESIGN TOKENS
    Tier 1  palette    raw values. Never used directly by a component.
    Tier 2  semantic   what a value is FOR. Components only read these.
-   Tier 3  bag        one palette per Surprise Bag, set by [data-bag].
+   Tier 3  tone       one accent palette per colour, set by [data-tone].
    /design-system previews changes to tier 2.
    ========================================================================== */
 
 /* Registered so they can be animated, and so JS reads them back in px. */
 @property --screen { syntax: "<length>"; inherits: true; initial-value: 0; }
 @property --screen-lg { syntax: "<length>"; inherits: true; initial-value: 0; }
-@property --slide-lift { syntax: "<length>"; inherits: true; initial-value: 0; }
-@property --ripple { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 @property --peel { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 :root {
@@ -35,9 +33,8 @@
   --craft-ink: var(--kraft-700);     /* type printed on cardboard */
   --paper: var(--cream-100);         /* menu sheet */
   --surface: var(--white);           /* stickers, toggles */
-  --stage-bg: var(--orange-500);     /* slider stage before a bag loads */
+  --stage-bg: var(--orange-500);     /* default accent surface */
   --drop-ink: #00000057;             /* hard offset shadow */
-  --path-line: #ffffff8c;            /* dashed orbit line */
   --sb-track: var(--brand-ink);
   --sb-thumb: var(--brand);
 
@@ -74,10 +71,6 @@
   /* ---- Layout ---- */
   --screen: 100svh;
   --screen-lg: 100lvh;
-  --orbit-r: calc(16.366vw / 2);
-  --orbit-d: calc(var(--orbit-r) * 2);
-  --orbit-item: 7vw;
-  --ring-w: calc(var(--orbit-item) * .12);
 
   /* ---- Handwritten note ---- */
   --note-fs: .9722vw;
@@ -91,7 +84,7 @@
   --note-rule: max(1.2px, .087vw);
   --note-stroke: .02em;
 
-  /* ---- Bag defaults, overridden by [data-bag] ---- */
+  /* ---- Tone defaults, overridden by [data-tone] ---- */
   --bg: var(--stage-bg);
   --word: var(--yellow-400);
   --word-colour: var(--yellow-400);
@@ -133,12 +126,12 @@
   }
 }
 
-/* ---- Tier 3: bag palettes ----
-   bg stage colour, word headline, ring halo, tag-bg/tag-ink chips, ink body copy.
-   Chips and copy hold prices, so they stay at 4.5:1 or better. */
-[data-bag="crusty"]  { --bg: #fa8005; --word: #fcd805; --ring: #fff1a2; --tag-bg: #ffdc13; --tag-ink: #7d3a00; --ink: #4d1f00; }
-[data-bag="flaky"]   { --bg: #f7d000; --word: #a88700; --ring: #fff0b0; --tag-bg: #6b5600; --tag-ink: #ffeda0; --ink: #5a4800; }
-[data-bag="savoury"] { --bg: #b6fe00; --word: #52af16; --ring: #e4f7a8; --tag-bg: #256b00; --tag-ink: #e7ff8f; --ink: #1f5c00; }
-[data-bag="sweet"]   { --bg: #ff7b5f; --word: #a82712; --ring: #ffd9c2; --tag-bg: #8f200a; --tag-ink: #ffd2c4; --ink: #5f1204; }
-[data-bag="gooey"]   { --bg: #2e3eac; --word: #101e83; --ring: #d9d2f7; --tag-bg: #172795; --tag-ink: #c6ccff; --ink: #c6ccff; }
-[data-bag="cosy"]    { --bg: #50cbff; --word: #007db2; --ring: #a8dcf0; --tag-bg: #0a5f88; --tag-ink: #cdf1ff; --ink: #003f5e; }
+/* ---- Tier 3: tones ----
+   bg surface, word headline, ring halo, tag-bg/tag-ink chips, ink body copy.
+   Chips and copy stay at 4.5:1 or better. */
+[data-tone="orange"] { --bg: #fa8005; --word: #fcd805; --ring: #fff1a2; --tag-bg: #ffdc13; --tag-ink: #7d3a00; --ink: #4d1f00; }
+[data-tone="yellow"] { --bg: #f7d000; --word: #a88700; --ring: #fff0b0; --tag-bg: #6b5600; --tag-ink: #ffeda0; --ink: #5a4800; }
+[data-tone="lime"]   { --bg: #b6fe00; --word: #52af16; --ring: #e4f7a8; --tag-bg: #256b00; --tag-ink: #e7ff8f; --ink: #1f5c00; }
+[data-tone="coral"]  { --bg: #ff7b5f; --word: #a82712; --ring: #ffd9c2; --tag-bg: #8f200a; --tag-ink: #ffd2c4; --ink: #5f1204; }
+[data-tone="blue"]   { --bg: #2e3eac; --word: #101e83; --ring: #d9d2f7; --tag-bg: #172795; --tag-ink: #c6ccff; --ink: #c6ccff; }
+[data-tone="sky"]    { --bg: #50cbff; --word: #007db2; --ring: #a8dcf0; --tag-bg: #0a5f88; --tag-ink: #cdf1ff; --ink: #003f5e; }

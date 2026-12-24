@@ -5,8 +5,9 @@
 @import "../styles/sections/components.css" layer(components);
 @import "../styles/sections/hero.css" layer(components);
 @import "../styles/sections/wave-band.css" layer(components);
-@import "../styles/sections/bag-slider.css" layer(components);
-@import "../styles/sections/giant.css" layer(components);
+@import "../styles/sections/story.css" layer(components);
+@import "../styles/sections/how.css" layer(components);
+@import "../styles/sections/kitchens.css" layer(components);
 @import "../styles/sections/join.css" layer(components);
 @import "../styles/sections/questions.css" layer(components);
 @import "../styles/sections/business.css" layer(components);

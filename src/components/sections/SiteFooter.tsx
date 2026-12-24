@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { useEffect, useRef, type ComponentType, type SVGProps } from "react";
+import { InstagramIcon, MailIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { ArchedLine, Letters } from "@/components/ui/Letters";
 import { SiteLink } from "@/components/ui/SiteLink";
-import { FOOTER, HELLO_LINK, LOGO, NAV, WHATSAPP } from "@/content/site";
+import { FOOTER, FOOTER_FOOD, NAV, SOCIALS } from "@/content/site";
 import { initPoke } from "@/lib/effects";
 import { gsap } from "@/lib/motion";
-import type { Vars } from "@/types/content";
-import { initBalls, initFooterReveal } from "./footer-motion";
+import type { SocialId, Vars } from "@/types/content";
+import { initFood, initFooterReveal } from "./footer-motion";
 
-const ball = (b: { d: number; x: number; y: number }): Vars => ({ "--ball-d": b.d, "--ball-x": b.x, "--ball-y": b.y });
+const ICONS: Record<SocialId, ComponentType<SVGProps<SVGSVGElement>>> = {
+  instagram: InstagramIcon, whatsapp: WhatsAppIcon, email: MailIcon,
+};
 
 export function SiteFooter() {
   const ref = useRef<HTMLElement>(null);
@@ -19,7 +21,7 @@ export function SiteFooter() {
     const root = ref.current!;
     const offs: (() => void)[] = [];
     const ctx = gsap.context(() => {
-      offs.push(initFooterReveal(root), initBalls(root), initPoke(root, ".footer-headline"));
+      offs.push(initFooterReveal(root), initFood(root, FOOTER_FOOD), initPoke(root, ".footer-headline"));
     }, root);
     return () => {
       offs.forEach((off) => off());
@@ -44,27 +46,30 @@ export function SiteFooter() {
         </ul>
       </nav>
       <div className="footer-bottom">
-        <img className="footer-mark" src={LOGO} alt="" draggable={false} />
-        <h2 className="footer-headline" aria-label={FOOTER.title.join(" ")}>
+        <h2 className="footer-headline" aria-label={`${FOOTER.title.join(". ")}.`}>
           {FOOTER.title.map((line) => (
             <ArchedLine key={line} text={line} />
           ))}
         </h2>
-        <div className="footer-balls">
-          {FOOTER.badges.map((b) => (
-            <div key={b.src} className="footer-ball" style={ball(b)} aria-hidden="true">
-              <img className="footer-ball-art" src={b.src} alt="" draggable={false} />
-            </div>
+        <ul className="footer-socials" data-cta>
+          {SOCIALS.map(({ id, label, href }) => {
+            const Icon = ICONS[id];
+            return (
+              <li key={id}>
+                {href
+                  ? <SiteLink className="social-disc" href={href} aria-label={label}><Icon /></SiteLink>
+                  : <span className="social-disc" role="img" aria-label={`${label}, coming soon`}><Icon /></span>}
+              </li>
+            );
+          })}
+        </ul>
+        <div className="footer-food" aria-hidden="true">
+          {FOOTER_FOOD.map((f) => (
+            <img key={f.src} src={f.src} alt="" draggable={false} loading="lazy"
+              style={{ "--w": f.w, "--x": f.x, "--y": f.y, "--ratio": f.ratio, "--turn": `${f.turn}deg` } as Vars} />
           ))}
-          <a className="footer-ball footer-ball--disc" style={ball(FOOTER.whatsapp)} href={HELLO_LINK} target="_blank" rel="noreferrer" aria-label={`WhatsApp, ${WHATSAPP.display}`}>
-            <WhatsAppIcon className="footer-ball-mark" />
-          </a>
         </div>
-        <p className="footer-legal">
-          {FOOTER.legal}
-          <span aria-hidden="true"> · </span>
-          <a href={HELLO_LINK} target="_blank" rel="noreferrer">WhatsApp {WHATSAPP.display}</a>
-        </p>
+        <p className="footer-legal">{FOOTER.legal}</p>
       </div>
     </footer>
   );

@@ -1,0 +1,398 @@
+.how {
+  --how-arc: var(--curve-depth);
+  z-index: 11;
+  color: var(--brand-ink);
+  margin-top: calc(var(--how-arc) * -1);
+  padding-top: var(--how-arc);
+  /* Room for the next section to curve up into. */
+  padding-bottom: var(--how-arc);
+  background: linear-gradient(var(--brand) 0 0) 0 100% / 100% calc(100% - var(--how-arc) + 1px) no-repeat;
+  position: relative;
+}
+
+.how-brow {
+  height: var(--how-arc);
+  background: var(--brand);
+  mask: var(--section-bite) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.how-brow:before,
+.how-stage:before {
+  content: "";
+  background: var(--paper-grain) 0 0 / 100% calc(var(--screen-lg) + var(--how-arc)) no-repeat;
+  opacity: .2;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.how-stage:before {
+  background-position: 0 100%;
+}
+
+/* --how-run is how many extra screens the section is held for. */
+.how-track {
+  height: calc(var(--screen-lg) * (1 + var(--how-run, 0)));
+}
+
+/* ---- The overview: all three steps on one screen ---- */
+.how-stage {
+  --u: min(1vw, 1.6 * var(--screen-lg) / 100);
+  height: var(--screen-lg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  display: flex;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.how-head {
+  --tag-bg: var(--brand-ink);
+  --tag-ink: var(--brand);
+  font-size: calc(var(--u) * 5.4);
+  flex-direction: column;
+  align-items: center;
+  gap: .22em;
+  display: flex;
+}
+
+.how-head .subhead {
+  font-size: max(10px, .21em);
+  line-height: 1;
+  rotate: -2deg;
+}
+
+.how-head h2 {
+  letter-spacing: -.02em;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 1em;
+  font-weight: var(--weight-heading);
+  line-height: .8;
+}
+
+.how-head h2 span {
+  display: block;
+}
+
+.how-list {
+  gap: calc(var(--u) * 1.8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.how-step {
+  --photo: calc(var(--u) * 21.4);
+  isolation: isolate;
+  color: var(--ink);
+  width: calc(var(--u) * 26.4);
+  flex-direction: column;
+  align-items: flex-start;
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 2.5) calc(var(--u) * 2.4);
+  display: flex;
+  position: relative;
+}
+
+.how-step:nth-child(odd) {
+  rotate: -1.4deg;
+}
+
+.how-step:nth-child(2) {
+  rotate: 1.1deg;
+}
+
+/* --flat is 1 while the card fills the screen and 0 once it is a card. */
+.how-card {
+  --flat: 0;
+  /* Under everything else in its step. The photo's order would otherwise put it beneath the card. */
+  z-index: -1;
+  background: var(--bg);
+  border-radius: calc(var(--u) * 3.4 * (1 - var(--flat)));
+  position: absolute;
+  inset: 0;
+}
+
+.how-card:before {
+  content: "";
+  border-radius: inherit;
+  background: var(--paper-grain) 50% / cover;
+  opacity: .16;
+  position: absolute;
+  inset: 0;
+}
+
+.how-photo {
+  width: var(--photo);
+  font-size: var(--photo);
+  order: -1;
+  margin-bottom: calc(var(--u) * 1.8);
+  position: relative;
+}
+
+.how-photo > img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: .12em;
+  box-shadow: .018em .026em var(--drop-blur) var(--drop-ink);
+  width: 100%;
+  height: auto;
+  rotate: 3deg;
+}
+
+.how-tape {
+  --peel: 1;
+  z-index: 1;
+  width: .5em;
+  position: absolute;
+  top: -.055em;
+  left: 25%;
+}
+
+.how-number {
+  font-family: var(--font-heading);
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: .3em;
+  padding: .38em .6em .28em;
+  font-size: calc(var(--u) * 1.6);
+  font-weight: var(--weight-heading);
+  line-height: 1;
+  position: relative;
+}
+
+.how-title {
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  margin: .1em 0 .12em;
+  font-size: calc(var(--u) * 6.4);
+  font-weight: var(--weight-heading);
+  line-height: .86;
+  position: relative;
+}
+
+.how-title > span {
+  display: flex;
+}
+
+.how .clip {
+  flex: none;
+  margin: -.2em -.05em 0;
+  padding: .2em .05em 0;
+  display: block;
+  overflow: hidden;
+}
+
+.how .char {
+  display: block;
+}
+
+/* Same width in letters in both layouts, so the lines break in the same places. */
+.how-text {
+  width: 17em;
+  font-size: calc(var(--u) * 1.25);
+  font-weight: var(--weight-body);
+  line-height: 1.32;
+  position: relative;
+}
+
+.how-food {
+  display: none;
+}
+
+/* ---- One full screen per step, while it plays ---- */
+.how.is-live .how-stage {
+  display: block;
+}
+
+.how.is-live .how-head {
+  width: max-content;
+  font-size: calc(var(--u) * 13);
+  margin: 0 auto;
+  position: absolute;
+  top: calc(50% - .95em);
+  left: 0;
+  right: 0;
+}
+
+.how.is-live .how-list {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.how.is-live .how-step {
+  --photo: calc(var(--u) * 35);
+  grid-template: 1fr auto 1fr / calc(var(--u) * 49) var(--photo);
+  justify-content: center;
+  justify-items: start;
+  align-content: center;
+  column-gap: calc(var(--u) * 3);
+  width: auto;
+  padding: 0;
+  display: grid;
+  position: absolute;
+  inset: 0;
+  rotate: none;
+}
+
+.how.is-live .how-card {
+  --flat: 1;
+  width: 100%;
+  height: 100%;
+  inset: 0 auto auto 0;
+}
+
+.how.is-live .how-number {
+  align-self: end;
+  font-size: calc(var(--u) * 2.6);
+}
+
+.how.is-live .how-title {
+  font-size: calc(var(--u) * 14.8);
+}
+
+.how.is-live .how-text {
+  align-self: start;
+  font-size: calc(var(--u) * 2.5);
+}
+
+.how.is-live .how-photo {
+  order: 0;
+  grid-area: 1 / 2 / span 3 / auto;
+  align-self: center;
+  margin: 0;
+}
+
+.how.is-live .how-food {
+  width: calc(var(--d) * var(--u));
+  filter: drop-shadow(calc(var(--u) * .4) calc(var(--u) * .55) var(--drop-blur) var(--drop-ink));
+  pointer-events: none;
+  height: auto;
+  margin: calc(var(--d) * var(--u) / -2);
+  display: block;
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  rotate: var(--turn);
+}
+
+/* ---- Phones and portrait tablets ---- */
+@media (max-aspect-ratio: 1/1) {
+
+  .how-stage {
+    --u: min(1vw, .49 * var(--screen-lg) / 100);
+    gap: calc(var(--u) * 5);
+    /* Room for the menu tab above and the sound switch below. */
+    padding: calc(var(--u) * 15) 0;
+  }
+
+  .how-head {
+    font-size: calc(var(--u) * 11);
+  }
+
+  .how-list {
+    flex-direction: column;
+    gap: calc(var(--u) * 4);
+  }
+
+  .how-step {
+    --photo: calc(var(--u) * 31);
+    grid-template: auto auto auto / var(--photo) auto;
+    justify-items: start;
+    align-content: center;
+    column-gap: calc(var(--u) * 5);
+    width: calc(var(--u) * 91);
+    padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 4);
+    display: grid;
+  }
+
+  .how-photo {
+    order: 0;
+    grid-area: 1 / 1 / span 3 / auto;
+    align-self: center;
+    margin: 0;
+  }
+
+  .how-card {
+    border-radius: calc(var(--u) * 7 * (1 - var(--flat)));
+  }
+
+  .how-number {
+    align-self: end;
+    font-size: calc(var(--u) * 3.4);
+  }
+
+  .how-title {
+    font-size: calc(var(--u) * 13);
+  }
+
+  .how-text {
+    width: 13.4em;
+    font-size: calc(var(--u) * 3.5);
+  }
+
+  .how.is-live .how-head {
+    top: calc(50% - 1em);
+    font-size: calc(var(--u) * 13.4);
+  }
+
+  .how.is-live .how-stage {
+    padding: 0;
+  }
+
+  .how.is-live .how-step {
+    --photo: calc(var(--u) * 78);
+    grid-template: auto auto auto auto / var(--photo);
+  }
+
+  .how.is-live .how-photo {
+    grid-area: 1 / 1 / auto / auto;
+    margin-bottom: calc(var(--u) * 7);
+  }
+
+  .how.is-live .how-number {
+    font-size: calc(var(--u) * 5);
+  }
+
+  .how.is-live .how-title {
+    font-size: calc(var(--u) * 24);
+  }
+
+  .how.is-live .how-text {
+    font-size: calc(var(--u) * 5.8);
+  }
+
+  .how.is-live .how-food {
+    --d2: calc(var(--d) * 1.7);
+    width: calc(var(--d2) * var(--u));
+    margin: calc(var(--d2) * var(--u) / -2);
+  }
+
+}
+
+/* Everything is on screen from the start, so it may grow past one screen. */
+@media (prefers-reduced-motion: reduce) {
+
+  .how-track {
+    height: auto;
+  }
+
+  .how-stage {
+    height: auto;
+    padding: 8vw 0;
+    position: relative;
+  }
+
+}

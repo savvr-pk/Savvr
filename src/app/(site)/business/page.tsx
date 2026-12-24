@@ -8,8 +8,8 @@ import { Questions } from "@/components/sections/Questions";
 import { BUSINESS_QUESTIONS } from "@/content/business";
 
 export const metadata: Metadata = {
-  title: "Savvr for bakeries and cafés in Lahore",
-  description: "Sell the last tray of the day as Surprise Bags. Free to join, 0% commission for your first 60 days, then 18% only on bags that sell.",
+  title: "Savvr for cafés, bakeries and restaurants in Lahore",
+  description: "Sell the food you have left at closing as Surprise Bags. Free to join, 0% commission for your first 60 days, then 18% only on bags that sell.",
 };
 
 export default function Business() {

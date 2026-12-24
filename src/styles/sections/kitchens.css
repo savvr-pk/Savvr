@@ -1,0 +1,299 @@
+.kitchens {
+  z-index: 12;
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--brand);
+  padding: calc(var(--curve-depth) + 4vw) 6vw calc(var(--curve-depth) + 6vw);
+}
+
+.kitchens:before {
+  content: "";
+  opacity: .2;
+  pointer-events: none;
+  background: var(--paper-grain) repeat-y;
+  background-size: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.kitchens > * {
+  position: relative;
+}
+
+.kitchens-title {
+  letter-spacing: -.02em;
+  font-size: 11vw;
+  font-weight: var(--weight-heading);
+  line-height: .82;
+}
+
+.kitchens-title .line {
+  justify-content: center;
+  display: flex;
+}
+
+.kitchens .clip {
+  flex: none;
+  margin: -.2em -.06em 0;
+  padding: .2em .06em 0;
+  display: block;
+  overflow: hidden;
+}
+
+.kitchens .char {
+  display: block;
+  transform: translateY(130%);
+}
+
+.kitchens[data-reveal=live] .char {
+  transform: none;
+}
+
+/* ---- What we check, on a yellow note over the corner of the photo ---- */
+.kitchens-row {
+  --check-tape: 9vw;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4vw;
+  display: flex;
+}
+
+.kitchens-shot {
+  width: 33vw;
+  position: relative;
+  rotate: -2.6deg;
+}
+
+.kitchens-shot > img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-shot);
+  box-shadow: .5vw .7vw 0 var(--drop-ink);
+  width: 100%;
+  height: auto;
+}
+
+.kitchens-tape,
+.check-tape {
+  width: var(--peel-w);
+  height: var(--peel-h);
+  position: absolute;
+  top: -1.2vw;
+  left: calc(50% - var(--peel-w) / 2);
+}
+
+.check-note {
+  z-index: 1;
+  color: #3d2f00;
+  background: var(--yellow-400);
+  box-shadow: .5vw .7vw 0 var(--drop-ink);
+  width: 34vw;
+  margin-left: -3vw;
+  padding: 3.4vw 2.6vw 2.4vw;
+  position: relative;
+  rotate: 2.4deg;
+}
+
+.check-note p {
+  font-size: max(16px, 1.6vw);
+  font-weight: var(--weight-body);
+  line-height: 1.32;
+}
+
+.check-note ul {
+  margin: 1.4vw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-note li {
+  font-family: var(--font-heading);
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  align-items: baseline;
+  gap: .5em;
+  padding: .5em 0 .4em;
+  font-size: max(18px, 2vw);
+  font-weight: var(--weight-heading);
+  line-height: 1;
+  display: flex;
+}
+
+.check-note li {
+  border-top: 2px dotted #3d2f0066;
+}
+
+.check-note svg {
+  flex: none;
+  width: .85em;
+}
+
+/* ---- Who the food comes from ---- */
+.places {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.place {
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: var(--radius-shot);
+  text-align: center;
+  padding: 2.8vw 1.5vw 2.2vw;
+}
+
+.place:nth-child(odd) {
+  rotate: -1.4deg;
+}
+
+.place:nth-child(2) {
+  rotate: 1.1deg;
+}
+
+.place h3 {
+  letter-spacing: -.02em;
+  font-size: 5.5vw;
+  font-weight: var(--weight-heading);
+  line-height: .8;
+}
+
+.place img {
+  width: 23vw;
+  height: auto;
+  filter: drop-shadow(.5vw .7vw var(--drop-blur) var(--drop-ink));
+  margin: -.6vw auto 1.6vw;
+}
+
+.place p {
+  font-size: max(15px, 1.4vw);
+  font-weight: var(--weight-label);
+  line-height: 1.3;
+}
+
+.places-small {
+  text-align: center;
+  margin-top: 2.2vw;
+  font-size: max(13px, .95vw);
+  font-weight: 500;
+}
+
+.kitchens-sell {
+  --pill-bg: var(--brand);
+  --pill-ink: var(--brand-ink);
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 5vw;
+  display: flex;
+}
+
+.kitchens-sell h3 {
+  letter-spacing: -.02em;
+  font-size: 4.4vw;
+  font-weight: var(--weight-heading);
+  line-height: .9;
+}
+
+.kitchens-sell p {
+  color: var(--paper);
+  margin: .8vw 0 1.8vw;
+  font-size: max(16px, 1.4vw);
+  font-weight: var(--weight-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .kitchens .char {
+    transform: none;
+  }
+
+}
+
+@media (max-width: 743px) {
+
+  .kitchens {
+    padding: calc(var(--curve-depth) + 14vw) 5vw calc(var(--curve-depth) + 14vw);
+  }
+
+  .kitchens-title {
+    font-size: 15.4vw;
+  }
+
+  .kitchens-row {
+    --check-tape: 34vw;
+    flex-direction: column;
+    margin-top: 11vw;
+  }
+
+  .kitchens-shot {
+    width: 76vw;
+  }
+
+  .kitchens-tape,
+  .check-tape {
+    top: -4.2vw;
+  }
+
+  .check-note {
+    box-shadow: 1.6vw 2.2vw 0 var(--drop-ink);
+    width: 82vw;
+    margin: -8vw 0 0;
+    padding: 11vw 7vw 6vw;
+  }
+
+  .check-note p {
+    font-size: 4.5vw;
+  }
+
+  .check-note ul {
+    margin-top: 4vw;
+  }
+
+  .check-note li {
+    font-size: 6.2vw;
+  }
+
+  .places {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5vw;
+  }
+
+  .place {
+    padding: 8vw 5vw 7vw;
+  }
+
+  .place h3 {
+    font-size: 15vw;
+  }
+
+  .place img {
+    width: 64vw;
+    margin: -1vw auto 4vw;
+  }
+
+  .place p {
+    font-size: 4.6vw;
+  }
+
+  .places-small {
+    margin-top: 6vw;
+    font-size: 3.5vw;
+  }
+
+  .kitchens-sell {
+    margin-top: 13vw;
+  }
+
+  .kitchens-sell h3 {
+    font-size: 11.6vw;
+  }
+
+  .kitchens-sell p {
+    margin: 3vw 0 5vw;
+    font-size: 4.4vw;
+  }
+
+}
