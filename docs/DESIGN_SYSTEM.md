@@ -76,9 +76,9 @@ Most are in `src/components/ui/`. Section styles are in CSS layers, so Tailwind 
 
 **Change the words.** They are in `src/content/`: `home.ts`, `business.ts`, and `site.ts` for the menu and footer.
 
-**Change which way the page travels.** `DIRECTION` in `src/content/version.ts` turns the story and the three steps. It is the only line that differs between the branches `landing/down` and `landing/sideways`. Make every other change on `landing/down`, then merge that into `landing/sideways`.
+**Change which way the three steps travel.** `DIRECTION` in `src/content/version.ts` sends them down or sideways. Everything else on the page always goes down. It is the only line that differs between the branches `landing/down` and `landing/sideways`. Make every other change on `landing/down`, then merge that into `landing/sideways`.
 
-**Move or add a part of the story.** The words and photos are in `STORY`. Where each part sits is at the end of `src/styles/sections/story.css`, once per direction and screen shape. The camera finds its own way between them.
+**Move or add a part of the story.** The words and photos are in `STORY`. Where each part sits is at the end of `src/styles/sections/story.css`, once for wide screens and once for tall ones. The camera finds its own way between them.
 
 **Open the WhatsApp group.** Paste its invite link into `GROUP_LINK` in `src/content/site.ts`. Until then the buttons lead to the join section, which says the group opens soon.
 
