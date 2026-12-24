@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <Preloader />
       <Hero />
-      <Story direction={DIRECTION} />
+      <Story />
       <HowItWorks direction={DIRECTION} />
       <Kitchens />
       <JoinUs />

@@ -189,13 +189,6 @@
 .tale-beat:nth-child(3) { --x: -6; --y: 165; }
 .tale-beat:nth-child(4) { --x: 8; --y: 229; }
 
-.tale[data-direction=horizontal] {
-  .tale-beat:nth-child(1) { --x: 6; --y: 37; }
-  .tale-beat:nth-child(2) { --x: 116; --y: 66; }
-  .tale-beat:nth-child(3) { --x: 220; --y: 38; }
-  .tale-beat:nth-child(4) { --x: 322; --y: 62; }
-}
-
 /* ---- Phones and portrait tablets ---- */
 @media (max-aspect-ratio: 1/1) {
 
@@ -255,12 +248,5 @@
   .tale-beat:nth-child(2) { --x: 0; --y: 262; }
   .tale-beat:nth-child(3) { --x: 0; --y: 428; }
   .tale-beat:nth-child(4) { --x: 0; --y: 594; }
-
-  .tale[data-direction=horizontal] {
-    .tale-beat:nth-child(1) { --x: 0; --y: 92; }
-    .tale-beat:nth-child(2) { --x: 108; --y: 122; }
-    .tale-beat:nth-child(3) { --x: 216; --y: 88; }
-    .tale-beat:nth-child(4) { --x: 324; --y: 116; }
-  }
 
 }

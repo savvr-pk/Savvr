@@ -24,7 +24,7 @@ function curve(stops: Point[]): Point[] {
 /**
  * Scrolling flies a camera across a large canvas, past each part of the story in turn.
  * The camera follows the scroll all the way and never stops or jumps by itself.
- * Where the parts sit is decided in story.css, for each direction and screen shape.
+ * Where the parts sit is decided in story.css, for wide and for tall screens.
  */
 export function initStory(root: HTMLElement): Cleanup {
   if (reducedMotion()) {
@@ -62,7 +62,7 @@ export function initStory(root: HTMLElement): Cleanup {
     lengths = [0];
     for (let i = 1; i < path.length; i++) lengths.push(lengths[i - 1] + Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y));
     total = lengths[lengths.length - 1] || 1;
-    run = total * (root.dataset.direction === "horizontal" ? 0.8 : 1);
+    run = total;
     track.style.setProperty("--tale-run", `${Math.round(run + REST * h)}px`);
     shots.forEach((s) => (s.home = centre(s.el)));
     draw();

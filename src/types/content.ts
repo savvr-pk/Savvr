@@ -14,7 +14,7 @@ export interface NavItem {
   thumb: string;
 }
 
-/** Which way the home page travels while it tells its story. */
+/** Which way the page travels between the three steps. */
 export type Direction = "vertical" | "horizontal";
 
 /** One part of "What is Savvr". */

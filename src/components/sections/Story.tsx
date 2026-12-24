@@ -7,7 +7,7 @@ import { STORY } from "@/content/home";
 import { LIME_TAPE } from "@/content/site";
 import { initHeadline, initPoke } from "@/lib/effects";
 import { gsap } from "@/lib/motion";
-import type { Beat, Direction, Vars } from "@/types/content";
+import type { Beat, Vars } from "@/types/content";
 import { initStory } from "./story-motion";
 
 const Shot = ({ src, alt = "", className }: { src: string; alt?: string; className: string }) => (
@@ -43,7 +43,7 @@ function BeatView({ beat, i }: { beat: Beat; i: number }) {
 
 /** What Savvr is, told in four parts. One camera glides past them without stopping.
     The markup reads as a plain column, so it also works without the animation. */
-export function Story({ direction }: { direction: Direction }) {
+export function Story() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -56,10 +56,10 @@ export function Story({ direction }: { direction: Direction }) {
       offs.forEach((off) => off());
       ctx.revert();
     };
-  }, [direction]);
+  }, []);
 
   return (
-    <section ref={ref} className="tale" id="about" data-direction={direction}>
+    <section ref={ref} className="tale" id="about">
       <div className="tale-track">
         <div className="tale-stage">
           <div className="tale-canvas">
